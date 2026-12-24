@@ -349,8 +349,9 @@ em { font-style: italic; }
 .site-nav__link {
   position: relative;
   display: inline-block;
-  padding: 10px 13px;
-  font-size: 14.5px;
+  padding: 10px 8px;
+  font-size: 14px;
+  white-space: nowrap;
   font-weight: 500;
   color: var(--ink-700);
   text-decoration: none;
@@ -374,7 +375,7 @@ em { font-style: italic; }
 .site-nav__link[aria-current="page"] { color: var(--emerald-800); font-weight: 600; }
 .site-nav__link[aria-current="page"]::after { transform: scaleX(1); }
 
-.site-nav__cta { margin-left: 10px; padding: 11px 22px; font-size: 14px; }
+.site-nav__cta { margin-left: 8px; padding: 11px 16px; font-size: 14px; white-space: nowrap; }
 
 /* Botón menú */
 .menu-toggle {
@@ -1107,9 +1108,9 @@ em { font-style: italic; }
   padding: clamp(24px, 3.4vw, 40px);
   box-shadow: var(--shadow-md);
 }
-.form-row { display: grid; gap: 18px; }
+.form-row { display: grid; column-gap: 18px; }
 .form-group { margin-bottom: 18px; }
-.form-group:last-child { margin-bottom: 0; }
+.form-card > .form-group:last-child { margin-bottom: 0; }
 .form-label {
   display: flex;
   align-items: baseline;
@@ -1251,6 +1252,7 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .site-footer .brand__tag { color: rgba(255, 255, 255, .5); }
 .footer-desc { color: rgba(255, 255, 255, .62); font-size: 14.5px; max-width: 40ch; line-height: 1.7; margin: 18px 0 24px; }
 .footer-social { display: flex; gap: 12px; }
+.footer-social[hidden] { display: none; } /* quitar "hidden" en el HTML cuando haya enlaces reales */
 .footer-social a {
   width: 42px; height: 42px;
   display: flex;

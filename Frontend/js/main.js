@@ -209,14 +209,9 @@
       if (!allValid) return;
 
       var d = collectData();
-      var topicMap = {
-        'form.sel.1': t('mailto.topicTrip'),
-        'form.sel.2': t('mailto.topicExc'),
-        'form.sel.3': t('mailto.topicCustom')
-      };
-      /* el select ya está traducido: buscamos el tema por índice */
+      /* el select ya está traducido: buscamos el tema por índice (0 = opción vacía) */
       var interesseEl = form.querySelector('[name="interesse"]');
-      var topicKeys = ['mailto.topicTrip', 'mailto.topicExc', 'mailto.topicCustom', 'mailto.topicOther'];
+      var topicKeys = ['mailto.topicOther', 'mailto.topicTrip', 'mailto.topicExc', 'mailto.topicCustom', 'mailto.topicOther'];
       var topicIdx = interesseEl ? interesseEl.selectedIndex : 0;
       var topic = topicKeys[topicIdx] ? t(topicKeys[topicIdx]) : t('mailto.topicOther');
 
@@ -231,7 +226,7 @@
         '',
         t('mailto.message'),
         d.bericht || ''
-      ].filter(Boolean);
+      ].filter(function (line) { return line !== null; });
       var mailto = 'mailto:info@solutionsforcarbon.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyLines.join('\n'));
 
