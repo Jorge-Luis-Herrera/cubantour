@@ -21,7 +21,7 @@ Working agreement for AI coding agents in this repository. Read this file, `CONT
 
 ## Current status
 
-**Phase 1 (Foundation) and Phase 2 (Home page) complete — awaiting review before Phase 3 (Reis).** Assets, fonts, Tailwind brand tokens, shadcn components, typed i18n + `LanguageProvider`, shared shell, and `usePageMetadata` (title/description/og:locale sync) are implemented in `frontend/`. Home (`/`) is fully ported: hero, stats band, values cards, dark signature-trip timeline + figure + CTA, 4-card excursions preview, awareness section, destinations grid, shared `CubaMap` (extracted verbatim from the legacy SVG) and CTA band. Shared components added: `PhotoFigure`, `ExcursionCard`, `ArrowLink`, `CubaMap`. `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` still render only their real hero/intro + CTA band; remaining sections follow `docs/MIGRATION_PLAN.md` phases 3–7.
+**Phases 1–3 (Foundation, Home, Reis) complete — awaiting review before Phase 4 (Excursies).** Assets, fonts, Tailwind brand tokens, shadcn components, typed i18n + `LanguageProvider`, shared shell, and `usePageMetadata` are implemented in `frontend/`, following an RSC-first architecture with client leaves only for interactivity/translation. `/` is fully ported (hero, stats, values, signature timeline, excursions preview, awareness, destinations, `CubaMap`, CTA). `/reis` is fully ported (page hero, availability CTA, 8 day cards + 3-photo strip, included/not-included cards, route section + `CubaMap`, CTA). `/excursies`, `/duurzaam`, `/over-ons`, `/contact` still render only their real hero/intro + CTA band; remaining sections follow `docs/MIGRATION_PLAN.md` phases 4–7.
 
 ## Locked decisions (unless the user changes them)
 

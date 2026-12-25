@@ -44,7 +44,18 @@ cubantour/
   - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
   - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
   - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
-- **Next:** user review of the RSC-first refactor, then Phase 3 (Reis page: itinerary, checklists, route photo strip + shared `CubaMap`).
+- **Next:** user review of Phase 3, then Phase 4 (Excursies page: 6 excursion cards via shared `ExcursionCard`, custom program section, CTA band).
+
+### Phase 3 (Reis page) implemented
+
+- Shared `REIS_ETAPPES` data in `src/lib/reis.ts` (day number, chip, label/title/text keys), reused by Home `SignatureTrip` and Reis day cards.
+- Server components under `src/components/pages/reis/`:
+  - `AvailabilityCta` — centered coral CTA to `/contact` (`reis.ctaBtn`).
+  - `DayProgram` — intro heading + 8 day cards (1 → 2 columns at 640px, staggered reveal) + 3-photo strip (`dest-trinidad`, `dest-santiago`, `dest-varadero`, square, 1 → 3 columns at 900px, captions).
+  - `ReisIncluded` — two cards (Inbegrepen / Niet inbegrepen) with tick/cross checklists; `reis.inc.1` rendered via `LocalizedRichText`.
+  - `ReisRoute` — heading + body text + `ArrowLink` to `/duurzaam` + shared `CubaMap`.
+- `/reis` page composes `PageHero → AvailabilityCta → DayProgram → ReisIncluded → ReisRoute → CtaBand`, all Server Components.
+- Verified: `bun run lint` clean, `bun run build` static passes, dev server route sweep has zero errors/warnings, all 4 languages render correct day/included/route content, no horizontal overflow from 375–1440px, map labels hide ≤700px and reveal on wider widths, all 21 reveal elements trigger on scroll.
 
 ### RSC-first refactor (before Phase 3)
 

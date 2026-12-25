@@ -23,7 +23,7 @@ This repository contains the legacy static site and its Next.js port:
 
 ## Status
 
-Phase 1 (Foundation) and Phase 2 (Home page, including the shared Cuba map) are complete. Remaining page sections are planned in [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md) (next: Reis).
+Phase 1 (Foundation), Phase 2 (Home page + shared Cuba map) and Phase 3 (Reis page) are complete, with an RSC-first architecture. Remaining pages are planned in [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md) (next: Excursies).
 
 ## Working in `frontend/`
 
