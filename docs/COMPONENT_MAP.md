@@ -65,6 +65,15 @@ Use Server Components by default. Add `"use client"` only where needed: Language
 
 If a shadcn component’s Base UI markup makes exact legacy behavior harder (e.g. native select index logic), prefer a small styled native control using the same tokens, but use shadcn components wherever it does not compromise parity.
 
+### Server/client boundaries
+
+Pages, layouts, sections and presentational components are **Server Components by default**. Client components are limited to interactive islands and translation-aware leaves:
+
+- Shell interactivity: `LanguageProvider`, `RouteMetadata`, `usePageMetadata`, `SiteHeader`, `MobileDrawer`, `LanguageSwitcher`, `PageProgress`, `FloatingActions`, `Reveal`, `CurrentYear`.
+- Translation leaves for Server Components: `TranslatedText` (text node), `LocalizedImage` (translated `alt` on `next/image`), `LocalizedRichText` (trusted HTML values).
+- `CubaMap`, `PhotoFigure`, `ExcursionCard`, `ArrowLink`, `SectionHeading`, `CtaBand`, `Hero`, `PageHero`, `BrandMark`, `Icon`, `IconSprite`, `SkipLink`, `SiteFooter` are Server Components (or shared modules usable from both trees without hooks).
+- For translated attributes, prefer accessible semantic patterns (`aria-labelledby` with hidden translated text or `<legend>`/heading ids) instead of making the whole component client. Only mark a component `"use client"` if it itself needs hooks/DOM state.
+
 ## 3. Shared shell components
 
 | Legacy piece | React component | Notes |

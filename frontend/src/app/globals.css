@@ -379,6 +379,110 @@
     opacity: 1;
     transform: none;
   }
+
+  /* Cuba map (extracted legacy SVG styling, Frontend/css/styles.css §27) */
+  .map-card {
+    background: #fff;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--brand-radius-lg);
+    padding: clamp(14px, 2vw, 24px);
+    margin-top: 36px;
+    box-shadow: var(--brand-shadow-md);
+  }
+
+  .map__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .map__land {
+    fill: url(#map-land);
+    stroke: #064e3b;
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+  }
+
+  .map__label {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    fill: #064e3b;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 3.5px;
+    stroke-linejoin: round;
+  }
+
+  .map__label--minor {
+    font-size: 10.5px;
+    fill: #57534e;
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .map__dot {
+    fill: var(--gold-400);
+    stroke: #fff;
+    stroke-width: 1.4;
+  }
+
+  .map__dot--small {
+    fill: var(--gold-400);
+    stroke: #fff;
+    stroke-width: 1.2;
+  }
+
+  .map__halo {
+    fill: rgba(251, 191, 36, 0.25);
+  }
+
+  .map__hit {
+    fill: transparent;
+  }
+
+  .map__route--main {
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.5));
+  }
+
+  .map__compass-bg {
+    fill: #fff;
+    stroke: var(--line-soft);
+    stroke-width: 1;
+  }
+
+  .map__compass-arrow {
+    fill: var(--coral-500);
+  }
+
+  .map__compass-n {
+    font-family: var(--font-inter), sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--ink-700);
+  }
+
+  .map__title {
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
+    fill: #064e3b;
+    opacity: 0.62;
+  }
+}
+
+@media (max-width: 700px) {
+  .map__label {
+    display: none;
+  }
+
+  .map__svg {
+    border-radius: 10px;
+  }
+
+  .map-card {
+    padding: 12px;
+  }
 }
 
 @keyframes kenburns {

@@ -59,7 +59,7 @@ export function SiteHeader() {
             aria-label={t("brand.aria")}
             className="flex flex-none items-center gap-3 text-ink-900 no-underline"
           >
-            <BrandMark />
+            <BrandMark id="header" />
             <span>
               <span className="block font-heading text-[clamp(16px,2.2vw,19px)] leading-[1.15] font-bold tracking-[-0.01em] whitespace-nowrap">
                 Cuba Yerdys Tour

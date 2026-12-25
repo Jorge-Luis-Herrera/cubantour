@@ -42,6 +42,7 @@ export default function RootLayout({
       lang="nl"
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${playfair.variable}`}
+      suppressHydrationWarning
     >
       <body className="min-h-screen font-sans antialiased">
         <IconSprite />

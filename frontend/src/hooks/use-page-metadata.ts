@@ -14,19 +14,44 @@ export function usePageMetadata(pageKey: PageKey): void {
   const { lang, t } = useLanguage();
 
   useEffect(() => {
-    document.title = t(`${pageKey}.meta.title` as PageTitleKey);
+    const nextTitle = t(`${pageKey}.meta.title` as PageTitleKey);
+    const nextDescription = t(`${pageKey}.meta.desc` as PageDescriptionKey);
+    const nextLocale = LOCALES[lang];
 
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.setAttribute(
-        "content",
-        t(`${pageKey}.meta.desc` as PageDescriptionKey),
-      );
-    }
+    const applyMeta = () => {
+      if (document.title !== nextTitle) {
+        document.title = nextTitle;
+      }
 
-    const ogLocale = document.querySelector('meta[property="og:locale"]');
-    if (ogLocale) {
-      ogLocale.setAttribute("content", LOCALES[lang]);
+      const description = document.querySelector('meta[name="description"]');
+      if (
+        description &&
+        description.getAttribute("content") !== nextDescription
+      ) {
+        description.setAttribute("content", nextDescription);
+      }
+
+      const ogLocale = document.querySelector('meta[property="og:locale"]');
+      if (ogLocale && ogLocale.getAttribute("content") !== nextLocale) {
+        ogLocale.setAttribute("content", nextLocale);
+      }
+    };
+
+    applyMeta();
+
+    // Next.js's static metadata can finish hydrating after our first effect
+    // and reset the head title; observe the title so the active language wins.
+    const observer = new MutationObserver(applyMeta);
+    const titleElement = document.head.querySelector("title");
+    if (titleElement) {
+      observer.observe(titleElement, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     }
+    observer.observe(document.head, { childList: true });
+
+    return () => observer.disconnect();
   }, [lang, pageKey, t]);
 }

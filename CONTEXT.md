@@ -44,7 +44,30 @@ cubantour/
   - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
   - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
   - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
-- **Next:** user review of Phase 1, then Phase 2 (Home sections + `CubaMap`).
+- **Next:** user review of the RSC-first refactor, then Phase 3 (Reis page: itinerary, checklists, route photo strip + shared `CubaMap`).
+
+### RSC-first refactor (before Phase 3)
+
+- Converted all presentational code to Server Components: pages, Home sections (`StatsBand`, `HowWeTravel`, `SignatureTrip`, `ExcursionsPreview`, `AwarenessSection`, `IslandSection`), shared components (`Hero`, `PageHero`, `SectionHeading`, `CtaBand`, `PhotoFigure`, `ExcursionCard`, `ArrowLink`, `CubaMap`, `Icon`, `IconSprite`, `BrandMark`, `RichText`, `SkipLink`, `SiteFooter`).
+- New tiny client leaves: `TranslatedText` (`<TranslatedText k="…" />` for translated text), `LocalizedImage` (translated `alt` for `next/image`), `LocalizedRichText` (trusted HTML dictionary values), `CurrentYear`. `BrandMark` no longer uses `useId`; it takes an explicit `id` suffix (`header`/`footer`) so it is server-safe.
+- `CubaMap` is now a Server Component: geometry/paths are SSR, only text labels use `TranslatedText`; legend fieldset uses a visually hidden `<legend>`. The map's accessible name/description use visually hidden spans (`#mapTitle`, `#mapDesc`) referenced by `aria-labelledby`/`aria-describedby` because React does not allow client component elements inside SVG `<title>` (this caused dev hydration errors when `<TranslatedText>` was placed in `<title>`). `breadcrumb.tsx` has `"use client"` because it uses Base UI `useRender`.
+- Remaining client components are only interactive/stateful islands: `LanguageProvider`, `RouteMetadata`, `usePageMetadata`, `SiteHeader`, `MobileDrawer`, `LanguageSwitcher`, `PageProgress`, `FloatingActions`, `Reveal`, `CurrentYear`, translation/image/rich-text leaves, and shadcn UI primitives.
+- Footer nav uses `aria-labelledby` with its translated heading; footer brand link uses a hidden translated label id; Home hero scroll link uses `aria-labelledby` with a translated sr-only span.
+- Verified: `bun run lint` clean, `bun run build` static passes, browser checks show home content/map/reveals/language switching/metadata still work with no console errors or hydration warnings.
+
+### Phase 2 (Home page) implemented
+
+- All Home sections ported from `Frontend/index.html` as client section components under `src/components/pages/home/`:
+  - `StatsBand` (3 stats, 1 → 3 columns at 560px, gradient numbers)
+  - `HowWeTravel` (4 value cards, 1 → 2 → 4 columns)
+  - `SignatureTrip` (dark section, 8-item timeline, coral CTA to `/reis`, `trip-vinales` figure)
+  - `ExcursionsPreview` (4 excursion cards, 1 → 2 columns at 900px)
+  - `AwarenessSection` (`bewust-coraal` tall figure + 4 awareness items + link to `/duurzaam`)
+  - `IslandSection` (8 destination tiles, 2 → 3 → 4 columns + shared `CubaMap`)
+- Shared components added: `CubaMap` (SVG geometry/paths extracted verbatim from legacy, translated labels/desc/legend, map CSS + ≤700px label hiding in `globals.css`), `PhotoFigure`, `ExcursionCard`, `ArrowLink`.
+- Home hero now scrolls to `#stats`; `CtaBand` closes the page as in legacy.
+- Fixed initial-load metadata sync: Next can re-apply the static `<title>` while hydrating, so `usePageMetadata` now observes the title element and keeps the active language's title/description/`og:locale` applied (verified for direct `?lang=es` loads and later switches).
+- Verified: `bun run lint` clean, `bun run build` passes static, no console errors/warnings, no horizontal overflow at 375/390/480/560/640/700/900/1024/1200/1440 widths, map labels hide ≤700px, all 4 languages render home content/map labels/title correctly.
 
 ## Legacy site summary (`Frontend/`)
 

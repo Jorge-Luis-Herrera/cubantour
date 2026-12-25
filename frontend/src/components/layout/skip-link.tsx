@@ -1,13 +1,9 @@
-"use client";
-
-import { useLanguage } from "@/components/providers/language-provider";
+import { TranslatedText } from "@/components/shared/translated-text";
 
 export function SkipLink() {
-  const { t } = useLanguage();
-
   return (
     <a href="#main" className="skip-link">
-      {t("skip.link")}
+      <TranslatedText k="skip.link" />
     </a>
   );
 }

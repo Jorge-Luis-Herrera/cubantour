@@ -1,7 +1,5 @@
-"use client";
-
-import { useLanguage } from "@/components/providers/language-provider";
-import { RichText } from "@/components/shared/rich-text";
+import { LocalizedRichText } from "@/components/shared/localized-rich-text";
+import { TranslatedText } from "@/components/shared/translated-text";
 import type { TranslationKey } from "@/i18n/types";
 import { cn } from "@/lib/utils";
 
@@ -26,18 +24,16 @@ export function SectionHeading({
   className,
   titleClassName,
 }: SectionHeadingProps) {
-  const { t } = useLanguage();
-
   return (
     <div className={className}>
       {eyebrowKey ? (
         <p
           className={cn(
-            "mb-[18px] inline-flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.22em] before:h-0.5 before:w-[26px] before:rounded-sm before:bg-current before:content-['']",
+            "mb-[18px] inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.22em] uppercase before:h-0.5 before:w-[26px] before:rounded-sm before:bg-current before:content-['']",
             dark ? "text-gold-400" : "text-brand-700",
           )}
         >
-          {t(eyebrowKey)}
+          <TranslatedText k={eyebrowKey} />
         </p>
       ) : null}
 
@@ -49,7 +45,7 @@ export function SectionHeading({
             titleClassName,
           )}
         >
-          <RichText html={t(titleHtmlKey)} />
+          <LocalizedRichText k={titleHtmlKey} />
         </TitleTag>
       ) : titleKey ? (
         <TitleTag
@@ -59,7 +55,7 @@ export function SectionHeading({
             titleClassName,
           )}
         >
-          {t(titleKey)}
+          <TranslatedText k={titleKey} />
         </TitleTag>
       ) : null}
 
@@ -72,7 +68,7 @@ export function SectionHeading({
               : "max-w-[62ch] text-ink-700",
           )}
         >
-          {t(leadKey)}
+          <TranslatedText k={leadKey} />
         </p>
       ) : null}
     </div>

@@ -1,10 +1,8 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
 
-import { useLanguage } from "@/components/providers/language-provider";
 import { Icon } from "@/components/shared/icon";
+import { LocalizedImage } from "@/components/shared/localized-image";
+import { TranslatedText } from "@/components/shared/translated-text";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -32,14 +30,12 @@ export function PageHero({
   imageAltKey,
   breadcrumbLabelKey,
 }: PageHeroProps) {
-  const { t } = useLanguage();
-
   return (
     <section className="pagehero relative isolate flex min-h-[min(58svh,560px)] items-end overflow-hidden bg-navy-900 pt-[var(--header-h)]">
       <div className="absolute inset-0 -z-20 overflow-hidden">
-        <Image
+        <LocalizedImage
           src={imageSrc}
-          alt={t(imageAltKey)}
+          altKey={imageAltKey}
           fill
           sizes="100vw"
           preload
@@ -57,7 +53,7 @@ export function PageHero({
                 render={<Link href="/" />}
                 className="text-white/85 no-underline transition-colors hover:text-gold-400"
               >
-                {t("breadcrumb.home")}
+                <TranslatedText k="breadcrumb.home" />
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator>
@@ -65,20 +61,20 @@ export function PageHero({
             </BreadcrumbSeparator>
             <BreadcrumbItem>
               <BreadcrumbPage className="font-medium text-gold-400">
-                {t(breadcrumbLabelKey)}
+                <TranslatedText k={breadcrumbLabelKey} />
               </BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
 
-        <p className="mb-[18px] inline-flex items-center gap-2.5 text-[12.5px] font-semibold uppercase tracking-[0.28em] text-gold-400">
-          {t(kickerKey)}
+        <p className="mb-[18px] inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.28em] text-gold-400 uppercase">
+          <TranslatedText k={kickerKey} />
         </p>
         <h1 className="mb-[22px] max-w-[20ch] text-[clamp(2rem,4.6vw+0.8rem,3.6rem)] font-extrabold leading-[1.06] text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.35)]">
-          {t(titleKey)}
+          <TranslatedText k={titleKey} />
         </h1>
         <p className="mt-2.5 max-w-[62ch] text-[clamp(1rem,1.4vw+0.75rem,1.16rem)] leading-[1.7] text-white/90">
-          {t(leadKey)}
+          <TranslatedText k={leadKey} />
         </p>
       </div>
     </section>

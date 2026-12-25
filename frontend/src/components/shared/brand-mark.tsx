@@ -1,12 +1,13 @@
-"use client";
-
-import { useId } from "react";
-
 import { cn } from "@/lib/utils";
 
-export function BrandMark({ className }: { className?: string }) {
-  const rawId = useId();
-  const gradientId = `brand-mark-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+interface BrandMarkProps {
+  /** Unique suffix for the SVG gradient id (header/footer appear on the same page). */
+  id: string;
+  className?: string;
+}
+
+export function BrandMark({ id, className }: BrandMarkProps) {
+  const gradientId = `brand-mark-${id}`;
 
   return (
     <svg
