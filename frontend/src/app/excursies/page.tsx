@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+
+import { CtaBand } from "@/components/shared/cta-band";
+import { PageHero } from "@/components/shared/page-hero";
+import { buildPageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = buildPageMetadata("excursies");
+
+export default function ExcursiesPage() {
+  return (
+    <main id="main">
+      <PageHero
+        kickerKey="excp.hero.kicker"
+        titleKey="excp.hero.title"
+        leadKey="excp.hero.lead"
+        imageSrc="/images/hero-excursies.jpg"
+        imageAltKey="alt.hero.exc"
+        breadcrumbLabelKey="nav.exc"
+      />
+      <CtaBand />
+    </main>
+  );
+}

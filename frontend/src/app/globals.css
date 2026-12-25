@@ -1,0 +1,459 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: reduced-motion and print overrides intentionally use !important to win over utility classes */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Legacy breakpoints that are not part of Tailwind's default scale:
+   xs = 480px, nav = 1200px. Other legacy widths (560/700/900) use arbitrary
+   variants so they stay exact. */
+@theme {
+  --breakpoint-xs: 30rem;
+  --breakpoint-nav: 75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette exposed as Tailwind color utilities. */
+  --color-brand-500: var(--emerald-500);
+  --color-brand-600: var(--emerald-600);
+  --color-brand-700: var(--emerald-700);
+  --color-brand-800: var(--emerald-800);
+  --color-brand-900: var(--emerald-900);
+  --color-brand-950: var(--emerald-950);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-coral-500: var(--coral-500);
+  --color-coral-600: var(--coral-600);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-cream: var(--cream);
+  --color-cream-100: var(--cream-100);
+  --color-cream-200: var(--cream-200);
+  --color-sand: var(--sand);
+  --color-ink-900: var(--ink-900);
+  --color-ink-700: var(--ink-700);
+  --color-ink-500: var(--ink-500);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+
+  --font-sans:
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --shadow-brand-sm: var(--brand-shadow-sm);
+  --shadow-brand-md: var(--brand-shadow-md);
+  --shadow-brand-lg: var(--brand-shadow-lg);
+  --shadow-brand-xl: var(--brand-shadow-xl);
+
+  --radius-brand-sm: var(--brand-radius-sm);
+  --radius-brand-md: var(--brand-radius-md);
+  --radius-brand-lg: var(--brand-radius-lg);
+  --radius-brand-xl: var(--brand-radius-xl);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-brand: var(--brand-ease);
+
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  --animate-floaty: floaty 2.4s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+}
+
+:root {
+  /* Legacy brand tokens (Frontend/css/styles.css) */
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-700: #047857;
+  --emerald-800: #065f46;
+  --emerald-900: #064e3b;
+  --emerald-950: #022c22;
+  --gold-400: #fbbf24;
+  --gold-500: #f59e0b;
+  --gold-600: #d97706;
+  --coral-500: #ea580c;
+  --coral-600: #c2410c;
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+
+  --cream: #fdf8f0;
+  --cream-100: #faf3e8;
+  --cream-200: #f5ebe0;
+  --sand: #e8dcc8;
+
+  --ink-900: #1c1917;
+  --ink-700: #44403c;
+  --ink-500: #57534e;
+
+  --line: #e7e0d4;
+  --line-soft: #f0ebe3;
+
+  --brand-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --brand-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
+  --brand-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --brand-shadow-xl: 0 24px 60px rgba(15, 23, 42, 0.16);
+
+  --brand-radius-sm: 8px;
+  --brand-radius-md: 14px;
+  --brand-radius-lg: 20px;
+  --brand-radius-xl: 28px;
+
+  --brand-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --header-h: 76px;
+  --header-h-scrolled: 64px;
+
+  /* shadcn semantic tokens mapped onto the legacy brand palette. */
+  --background: #fdf8f0;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #faf3e8;
+  --secondary-foreground: #1c1917;
+  --muted: #f5ebe0;
+  --muted-foreground: #57534e;
+  --accent: #ecfdf5;
+  --accent-foreground: #065f46;
+  --destructive: #c2410c;
+  --destructive-foreground: #ffffff;
+  --border: #e7e0d4;
+  --input: #e7e0d4;
+  --ring: #059669;
+  --chart-1: #059669;
+  --chart-2: #0d9488;
+  --chart-3: #f59e0b;
+  --chart-4: #ea580c;
+  --chart-5: #0f172a;
+  --radius: 0.875rem;
+  --sidebar: #faf3e8;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f5ebe0;
+  --sidebar-accent-foreground: #1c1917;
+  --sidebar-border: #e7e0d4;
+  --sidebar-ring: #059669;
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #fdf8f0;
+  --card: #1e293b;
+  --card-foreground: #fdf8f0;
+  --popover: #1e293b;
+  --popover-foreground: #fdf8f0;
+  --primary: #10b981;
+  --primary-foreground: #022c22;
+  --secondary: #1e293b;
+  --secondary-foreground: #fdf8f0;
+  --muted: #1e293b;
+  --muted-foreground: #cbd5e1;
+  --accent: #1e293b;
+  --accent-foreground: #fdf8f0;
+  --destructive: #f97316;
+  --destructive-foreground: #1c1917;
+  --border: rgba(253, 248, 240, 0.12);
+  --input: rgba(253, 248, 240, 0.18);
+  --ring: #10b981;
+}
+
+@utility container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 32px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(
+        60rem 40rem at 12% -10%,
+        rgba(5, 150, 105, 0.05),
+        transparent 60%
+      ),
+      radial-gradient(
+        50rem 36rem at 95% 30%,
+        rgba(245, 158, 11, 0.04),
+        transparent 60%
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  strong {
+    @apply font-semibold;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  ::selection {
+    background: var(--emerald-600);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--emerald-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--cream-200);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #a8b5a5;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald-700);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 2000;
+    padding: 12px 20px;
+    background: var(--emerald-900);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 0 0 var(--brand-radius-sm) var(--brand-radius-sm);
+    text-decoration: none;
+    transition: top 0.2s var(--brand-ease);
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Shared dark section treatment used on home, reis and duurzaam. */
+  .section-dark {
+    background:
+      radial-gradient(
+        46rem 30rem at 8% 12%,
+        rgba(245, 158, 11, 0.07),
+        transparent 55%
+      ),
+      radial-gradient(
+        50rem 34rem at 95% 85%,
+        rgba(16, 185, 129, 0.12),
+        transparent 55%
+      ),
+      linear-gradient(
+        150deg,
+        var(--emerald-950) 0%,
+        var(--emerald-900) 55%,
+        #03372a 100%
+      );
+    color: #fff;
+  }
+
+  .section-dark ::selection {
+    background: var(--gold-400);
+    color: var(--emerald-950);
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(6, 18, 13, 0.62) 0%,
+        rgba(6, 18, 13, 0.3) 36%,
+        rgba(4, 20, 15, 0.7) 100%
+      ),
+      linear-gradient(
+        92deg,
+        rgba(6, 18, 13, 0.5) 0%,
+        rgba(6, 18, 13, 0.14) 55%,
+        rgba(6, 18, 13, 0.3) 100%
+      ),
+      radial-gradient(
+        80rem 50rem at 18% 82%,
+        rgba(4, 120, 87, 0.28),
+        transparent 60%
+      );
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s var(--brand-ease),
+      transform 0.7s var(--brand-ease);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02) translateX(-1%);
+  }
+  to {
+    transform: scale(1.1) translateX(1%);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-kenburns,
+  .hero-image,
+  .pagehero-image {
+    animation: none !important;
+  }
+
+  .whatsapp-pulse::before {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+@media print {
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  .hero,
+  .pagehero {
+    min-height: auto !important;
+    padding-top: 0 !important;
+  }
+}

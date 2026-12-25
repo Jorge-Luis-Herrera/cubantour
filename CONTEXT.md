@@ -1,0 +1,191 @@
+# CONTEXT.md — Cuba Yerdys Tour
+
+This file is the shared source of truth for the port of the legacy static site in `Frontend/` to the Next.js App Router project in `frontend/`. Read it with `AGENTS.md` and the topic docs in `docs/`.
+
+## Goal
+
+Port the complete legacy website (6 pages, 4 languages, all interactions) into the existing Next.js project:
+
+- Same visual style, layout, typography, colors, imagery, animations, and responsive behavior as the legacy page.
+- Rebuilt with **Tailwind CSS v4** + **shadcn/ui** components (no legacy CSS/JS imported).
+- **Next.js App Router** routes under `frontend/src/app/`.
+- Images copied to `frontend/public/images/`; favicon wired up; metadata/SEO preserved.
+- All interactive behavior ported 1:1.
+- Documentation and working-environment setup completed at the repository root (this phase); **no porting code has been written yet.**
+
+## Repository layout
+
+```
+cubantour/
+├── AGENTS.md              # Canonical agent instructions (this repo, root)
+├── CONTEXT.md             # This file: context, decisions, status
+├── README.md              # Project entry point / doc index
+├── docs/
+│   ├── DESIGN_SYSTEM.md   # Legacy tokens + Tailwind/shadcn mapping plan
+│   ├── ROUTES.md          # Legacy pages → Next.js routes, metadata, redirects
+│   ├── I18N.md            # 4-language engine + target React design
+│   ├── COMPONENT_MAP.md   # Markup/JS → React/shadcn component mapping
+│   ├── ASSETS.md          # Images, favicon, robots, fonts inventory
+│   └── MIGRATION_PLAN.md  # Phased implementation plan + acceptance criteria
+├── Frontend/              # Legacy static site — READ-ONLY REFERENCE
+└── frontend/              # Target Next.js project — application code goes here
+```
+
+`Frontend/` (capital F) and `frontend/` (lowercase f) are two different directories on Linux. Never confuse them or modify `Frontend/`.
+
+## Current status
+
+- Legacy site in `Frontend/` is complete and serves as the reference.
+- **Phase 1 (Foundation) implemented in `frontend/`:**
+  - Assets copied to `frontend/public/` (23 images, favicon, robots); scaffold assets/icons removed.
+  - Playfair Display + Inter via `next/font/google`; brand tokens, legacy breakpoints, base styles, reduced-motion and print rules in `src/app/globals.css`.
+  - Typed TS dictionaries (317 keys × 4 languages), `LanguageProvider` (`?lang=` → localStorage → browser → `nl`, URL sync, html lang), `usePageMetadata` + `RouteMetadata` (client title/description/og:locale updates), `RichText`.
+  - Shared shell: `SiteHeader` (scroll state, active nav, CTA), `MobileDrawer` (shadcn `Sheet` restyled, focus restore), `LanguageSwitcher` (shadcn `DropdownMenu` radio group), `SiteFooter` (dynamic year), `PageProgress`, `FloatingActions` (WhatsApp + to-top), `SkipLink`, `Reveal`, `Hero`, `PageHero` (shadcn `Breadcrumb`), `SectionHeading`, `CtaBand`, `BrandMark` (unique gradient id), legacy `IconSprite`/`Icon`.
+  - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
+  - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
+  - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
+- **Next:** user review of Phase 1, then Phase 2 (Home sections + `CubaMap`).
+
+## Legacy site summary (`Frontend/`)
+
+Static, dependency-free, multipage site. No build step or backend. See `Frontend/README.md` for the legacy author's full notes.
+
+### Pages (6)
+
+| Legacy file | `data-page` key | Title (nl) |
+| --- | --- | --- |
+| `index.html` | `home` | Cuba Yerdys Tour — Duurzaam reizen door Cuba |
+| `reis.html` | `reis` | De 21-daagse reis door Cuba — dagprogramma \| Cuba Yerdys Tour |
+| `excursies.html` | `excursies` | Duurzame excursies door Cuba \| Cuba Yerdys Tour |
+| `duurzaam.html` | `duurzaam` | Duurzaam reizen & CO₂-compensatie \| Cuba Yerdys Tour |
+| `over-ons.html` | `overons` | Over ons — reisleider Erwin Alfonso Yerdys \| Cuba Yerdys Tour |
+| `contact.html` | `contact` | Contact & reis plannen \| Cuba Yerdys Tour |
+
+### Languages (4)
+
+- Nederlands (`nl`, default/fallback), Español (`es`), English (`en`), Italiano (`it`).
+- One flat dictionary per language: `Frontend/js/lang/{nl,es,en,it}.js`, each **317 keys** with identical key sets. Language engine: `Frontend/js/i18n.js`.
+- Behavior: `?lang=` → `localStorage` (`cyt-lang`) → browser language → `nl`; language switcher in header (dropdown) and mobile drawer (chips). HTML source is Dutch and all translatable nodes carry `data-i18n`, `data-i18n-html`, or `data-i18n-attr`.
+- Full details and target React design: `docs/I18N.md`.
+
+### Assets
+
+- 23 JPEG photos in `Frontend/images/` (3.6 MB total); see `docs/ASSETS.md` for dimensions and page usage.
+- `Frontend/favicon.svg` (brand mark gradient), `Frontend/robots.txt` (`User-agent: * / Allow: /`).
+- Fonts via Google Fonts: **Playfair Display** (headings; 400–800 + italic 400/500) and **Inter** (body; 400–800).
+- Inline SVG sprite in every page: icons (`i-pin`, `i-clock`, `i-leaf`, `i-eye`, `i-users`, `i-sprout`, `i-arrow-right`, `i-arrow-up`, `i-chevron-down`, `i-chevron-right`, `i-check`, `i-x`, `i-phone`, `i-mail`, `i-globe`, `i-user`, `i-badge`, `i-sun`, `i-tree`, `i-chip`, `i-target`, `i-alert`, `i-layers`, `i-arrow-loop`, `i-whatsapp`, `i-facebook`, `i-instagram`), brand mark SVG, and a detailed inline SVG map of Cuba (coordinates, pins, route, legend) used on home and reis pages.
+
+### Styling
+
+- One stylesheet `Frontend/css/styles.css` (1535 lines, 28 sections): design tokens, base, buttons, header/nav/drawer, language switcher, heroes, stats, cards, itinerary, excursion cards, destination grid, figures, checklists, steps, carbon diagram, FAQ, form, contact card, CTA band, footer, floating buttons, reveal animations, Cuba map, responsive breakpoints, print.
+- Extracted tokens and Tailwind/shadcn mapping plan: `docs/DESIGN_SYSTEM.md`.
+
+### JavaScript behavior (`Frontend/js/main.js`, `Frontend/js/i18n.js`)
+
+- Sticky header state on scroll (`> 24px`), page scroll progress bar.
+- Mobile drawer: overlay/button/Esc/link close, focus trap, body scroll lock, close on resize ≥ 1200px.
+- Language switcher dropdown (toggle, Esc/outside close, first item focus) + drawer chips.
+- Reveal-on-scroll via `IntersectionObserver` (with reduced-motion/no-IO fallback).
+- Exclusive FAQ accordion (`<details>` toggle closes siblings).
+- Contact form validation (naam ≥ 2, email regex, bericht ≥ 10), translated errors, message prefill from interest select, `mailto:` composition, success block + submit disabled, retranslation on language change.
+- Back-to-top button (appears after 700px, smooth unless reduced motion), floating WhatsApp link, dynamic footer year.
+- Exact port spec: `docs/COMPONENT_MAP.md`.
+
+### Brand / contact facts (do not change)
+
+- **Cuba Yerdys Tour** — tagline “Duurzaam Reizen”.
+- Reisleider & oprichter: Erwin Alfonso Yerdys.
+- Phone/WhatsApp: `+31 6 85813815` (`wa.me/31685813815`), email `info@solutionsforcarbon.com`.
+- Locations: Nederland · Spanje · Cuba (La Habana). KVK-42142697.
+- Canonical host: `https://www.cubayerdystour.com`.
+
+## Target project (`frontend/`)
+
+### Stack (from `package.json`)
+
+| Package / tool | Version |
+| --- | --- |
+| Next.js | 16.5.3 (App Router, Turbopack) |
+| React / React DOM | 19.3.1 |
+| TypeScript | 5.x |
+| Tailwind CSS / `@tailwindcss/turbopack` | 4.3.3 |
+| shadcn CLI | 4.24.1 |
+| `@base-ui/react` | 1.10.0 |
+| `lucide-react` | 1.96.0 |
+| `class-variance-authority` | 0.7.1 |
+| `cn` | 0.5.2 |
+| `tw-animate-css` | 1.5.0 |
+| `babel-plugin-react-compiler` | 1.0.0 |
+| Biome | 2.4.2 |
+| Package manager | Bun 1.4.5 (`bun.lock`) |
+
+### Configuration facts
+
+- `frontend/next.config.ts`: `cacheComponents: true`, `partialPrefetching: true`, `reactCompiler: true`, Turbopack rule loading `@tailwindcss/turbopack` for `*.css`.
+- `frontend/components.json`: style `base-nova`, RSC `true`, TSX `true`, `tailwind.css` → `src/app/globals.css`, baseColor `neutral`, CSS variables `true`, `iconLibrary: "lucide"`, aliases `@/components`, `@/lib/utils`, `@/components/ui`, `@/lib`, `@/hooks`.
+- `frontend/src/lib/utils.ts`: `export { cn } from "cn"`.
+- `frontend/src/components/ui/button.tsx`: Base UI `Button` + CVA variants.
+- `frontend/biome.json`: 2-space indent, single Biome config (linter + formatter + organize imports), Tailwind directives parsing.
+- `frontend/opencode.json`: local shadcn MCP server configured.
+- Scaffold files that will be replaced/removed during implementation: `src/app/page.tsx`, `src/app/layout.tsx` fonts/metadata, default `src/app/globals.css` neutral tokens, `src/app/favicon.ico`, `public/{file,globe,next,vercel,window}.svg`, default README.
+
+### Next.js 16 notes
+
+- Before writing Next.js code, read the relevant guides under `frontend/node_modules/next/dist/docs/`. This version differs from older training data.
+- With Cache Components enabled, dynamic APIs (`searchParams`, `cookies()`, etc.) must be handled with Suspense/caching rules. The `?lang=` language feature must not make routes dynamic or trigger blocking-prerender errors; see `docs/I18N.md` for the client-effect approach.
+- Partial Prefetching is enabled; default `<Link>` prefetches the shared App Shell. All six routes can be fully static.
+
+## Locked decisions
+
+Confirmed with the user:
+
+1. **i18n strategy:** keep `?lang=` query switching + `localStorage` + browser fallback, ported to a typed React context/provider. No locale path prefixes.
+2. **Contact form:** keep client-side validation + `mailto:` composition. No backend/server action.
+3. **Interactions:** port all legacy interactions 1:1 (see list above).
+4. **Docs location:** repository root.
+
+Derived implementation choices (documented for approval):
+
+- Clean routes: `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact`; permanent redirects from legacy `.html` paths.
+- Dutch is the SSR/default rendered language; client detects and applies the selected language after mount (no hydration mismatch). Metadata is updated client-side on language change, matching legacy behavior.
+- Default language on server + first paint is `nl`, matching the legacy source HTML fallback.
+- `Frontend/images/*.jpg` copied to `frontend/public/images/` keeping filenames; `Frontend/favicon.svg` copied to `frontend/public/favicon.svg`; `robots.txt` allows all.
+- Legacy SVG icon set and Cuba map are ported as React components (paths/coordinates unchanged); `lucide-react` covers generic UI icons where appropriate.
+
+## Constraints and invariants
+
+- `Frontend/` is immutable reference data.
+- Visual parity is more important than “improving” the design. Do not change colors, spacing, type scale, copy, imagery, breakpoints, or motion without user approval.
+- All 4 languages must work on all 6 routes, including metadata, `alt`/`aria-label` attributes, form messages, and the map legend.
+- No dark mode. The dark sections (`.section--dark`, `.stats`, footer) are intentional section styles on a light cream site.
+- No new copy or backend features. No analytics, auth, CMS, or email service unless requested later.
+- Accessibility, reduced motion, print styles, and SEO metadata from the legacy site must be preserved.
+- Routes should remain static/prerenderable under Cache Components.
+
+## Risks / watch-outs
+
+- **Base UI vs Radix:** shadcn `base-nova` components use `@base-ui/react` APIs. Verify each installed component's exports/props from the generated file and shadcn docs before using it.
+- **Tailwind breakpoints:** legacy uses 480/560/640/700/900/1024/1200 px; defaults differ. Must map explicitly.
+- **Hydration/language flash:** legacy applies language before paint via blocking end-of-body scripts; Next needs an explicit client strategy (default `nl`, effect-based detection, optional inline script only if flash becomes an issue — decide with user if needed).
+- **Cache Components:** reading `useSearchParams` in a Client Component without Suspense / in the root layout can break static prerendering. Prefer `window.location` inside effects for `?lang=` detection.
+- **Inline SVG IDs:** brand mark appears twice per page (header/footer); use `useId()` to avoid duplicate gradient IDs.
+- **Form behavior:** subtle details (prefill rule, retranslation, submit disabled state, mailto line order/encoding) must match legacy exactly.
+- **Images:** `next/image` needs dimensions or sized parents; use the dimensions in `docs/ASSETS.md` and keep object-fit/ken-burns behavior.
+- **shadcn component styling:** reskin components to the legacy look (gradients, radii, shadows, focus rings) instead of using default shadcn visual defaults.
+
+## Documentation map
+
+| File | Contents |
+| --- | --- |
+| `AGENTS.md` | Rules and workflow for agents |
+| `CONTEXT.md` | This file |
+| `docs/DESIGN_SYSTEM.md` | Tokens, typography, components, responsive behavior, Tailwind/shadcn mapping |
+| `docs/ROUTES.md` | Route map, metadata, page section outlines, redirects |
+| `docs/I18N.md` | Legacy engine details + target React i18n design |
+| `docs/COMPONENT_MAP.md` | Shared/page component breakdown, shadcn mapping, JS behaviors, form spec |
+| `docs/ASSETS.md` | Image table, favicon, robots, fonts, asset migration steps |
+| `docs/MIGRATION_PLAN.md` | Phased plan, acceptance criteria, verification matrix |
+
+## Next step
+
+Review and approve this documentation set. After approval, start `docs/MIGRATION_PLAN.md` **Phase 1 (Foundation)** and implement only in `frontend/`.
