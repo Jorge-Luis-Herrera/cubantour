@@ -1,13 +1,24 @@
 "use client";
 
-import {
-  type ChangeEvent,
-  type FormEvent,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Controller, type FieldErrors, useForm } from "react-hook-form";
 
+import {
+  buildContactMailto,
+  type ContactFormValues,
+  createContactSchema,
+  DEFAULT_CONTACT_FORM_VALUES,
+  ERROR_IDS,
+  FIELD_IDS,
+  INTEREST_OPTION_KEYS,
+  INTEREST_VALUES,
+  type InterestValue,
+  isInterestValue,
+  LEGACY_FIELD_NAMES,
+  PREFILL_MESSAGE_KEYS,
+  VALIDATED_FIELDS,
+} from "@/components/pages/contact/contact-form-model";
 import { useLanguage } from "@/components/providers/language-provider";
 import { Icon } from "@/components/shared/icon";
 import { RichText } from "@/components/shared/rich-text";
@@ -22,48 +33,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import type { TranslationKey } from "@/i18n/types";
-
-type ValidatedField = "naam" | "email" | "bericht";
-type FieldName = ValidatedField | "telefoon" | "gezelschap" | "land";
-
-interface FormValues {
-  naam: string;
-  email: string;
-  telefoon: string;
-  gezelschap: string;
-  land: string;
-  interesse: string;
-  bericht: string;
-}
-
-const FIELD_IDS: Record<ValidatedField, string> = {
-  naam: "f-naam",
-  email: "f-email",
-  bericht: "f-bericht",
-};
-
-const INTERESSE_KEYS: ReadonlyArray<TranslationKey> = [
-  "form.sel.default",
-  "form.sel.1",
-  "form.sel.2",
-  "form.sel.3",
-  "form.sel.4",
-];
-
-const MSG_KEYS: Record<string, TranslationKey | undefined> = {
-  "1": "msg.trip",
-  "2": "msg.exc",
-  "3": "msg.custom",
-};
-
-const TOPIC_KEYS: Record<string, TranslationKey> = {
-  "0": "mailto.topicOther",
-  "1": "mailto.topicTrip",
-  "2": "mailto.topicExc",
-  "3": "mailto.topicCustom",
-  "4": "mailto.topicOther",
-};
 
 const controlClasses =
   "h-auto w-full rounded-[14px] border-[1.5px] border-line bg-cream px-4 py-[13px] text-[15px] text-ink-900 shadow-none transition-[border-color,background-color,box-shadow] duration-250 placeholder:text-ink-500 focus-visible:border-brand-600 focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-brand-600/12 focus-visible:outline-none aria-invalid:border-coral-500 aria-invalid:bg-[#fff7f2] aria-invalid:ring-4 aria-invalid:ring-coral-500/12 md:text-[15px]";
@@ -84,97 +53,41 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function ContactForm() {
   const { t } = useLanguage();
-  const [values, setValues] = useState<FormValues>({
-    naam: "",
-    email: "",
-    telefoon: "",
-    gezelschap: "",
-    land: "",
-    interesse: "0",
-    bericht: "",
-  });
-  const [errors, setErrors] = useState<Partial<Record<ValidatedField, string>>>(
-    {},
-  );
-  const [prefilled, setPrefilled] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [isMessagePrefilled, setIsMessagePrefilled] = useState(false);
   const [mailtoHref, setMailtoHref] = useState("");
   const successRef = useRef<HTMLOutputElement>(null);
 
-  const interesseOptions = INTERESSE_KEYS.map((key, index) => ({
-    value: String(index),
-    label: t(key),
+  const schema = useMemo(() => createContactSchema(t), [t]);
+
+  const {
+    control,
+    formState: { errors, isSubmitSuccessful },
+    getValues,
+    handleSubmit,
+    setValue,
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: DEFAULT_CONTACT_FORM_VALUES,
+    mode: "onTouched",
+    reValidateMode: "onChange",
+    shouldFocusError: false,
+  });
+
+  const interestOptions = INTEREST_VALUES.map((value, index) => ({
+    value,
+    label: t(INTEREST_OPTION_KEYS[index]),
   }));
 
-  const validateField = (
-    field: ValidatedField,
-    value: string,
-  ): string | undefined => {
-    if (field === "naam") {
-      return value.trim().length >= 2 ? undefined : t("form.err.naam");
-    }
-    if (field === "email") {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim())
-        ? undefined
-        : t("form.err.email");
-    }
-    return value.trim().length >= 10 ? undefined : t("form.err.bericht");
-  };
-
-  const updateField = (field: FieldName, value: string) => {
-    setValues((prev) => ({ ...prev, [field]: value }));
-  };
-
-  const handleBlur = (field: ValidatedField) => {
-    const message = validateField(field, values[field]);
-    setErrors((prev) => {
-      const next = { ...prev };
-      if (message) next[field] = message;
-      else delete next[field];
-      return next;
-    });
-  };
-
-  const handleChange = (field: FieldName, value: string) => {
-    updateField(field, value);
-    if (
-      (field === "naam" || field === "email" || field === "bericht") &&
-      errors[field]
-    ) {
-      const message = validateField(field, value);
-      setErrors((prev) => {
-        const next = { ...prev };
-        if (message) next[field] = message;
-        else delete next[field];
-        return next;
-      });
-    }
-  };
-
-  const handleInteresseChange = (value: string) => {
-    const messageKey = MSG_KEYS[value];
-    let nextBericht = values.bericht;
-    let nextPrefilled = prefilled;
-
-    if ((!values.bericht.trim() || prefilled) && messageKey) {
-      nextBericht = t(messageKey);
-      nextPrefilled = true;
-    }
-
-    setValues((prev) => ({ ...prev, interesse: value, bericht: nextBericht }));
-    setPrefilled(nextPrefilled);
-  };
-
-  // Keep a prefilled message in sync with the active language or selected interest.
+  // Keep an automatically prefilled message in sync with the active language.
   useEffect(() => {
-    if (!prefilled) return;
-    const messageKey = MSG_KEYS[values.interesse];
-    if (!messageKey) return;
-    setValues((prev) => ({ ...prev, bericht: t(messageKey) }));
-  }, [prefilled, t, values.interesse]);
+    if (!isMessagePrefilled) return;
+    const prefillKey = PREFILL_MESSAGE_KEYS[getValues("interest")];
+    if (!prefillKey) return;
+    setValue("message", t(prefillKey), { shouldDirty: true });
+  }, [isMessagePrefilled, t, getValues, setValue]);
 
   useEffect(() => {
-    if (!submitted) return;
+    if (!isSubmitSuccessful) return;
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -182,79 +95,46 @@ export function ContactForm() {
       behavior: reduceMotion ? "auto" : "smooth",
       block: "center",
     });
-  }, [submitted]);
+  }, [isSubmitSuccessful]);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const handleInterestChange = (
+    value: InterestValue,
+    fieldOnChange: (value: InterestValue) => void,
+  ) => {
+    fieldOnChange(value);
 
-    const nextErrors: Partial<Record<ValidatedField, string>> = {};
-    let firstInvalid: ValidatedField | null = null;
-    for (const field of ["naam", "email", "bericht"] as const) {
-      const message = validateField(field, values[field]);
-      if (message) {
-        nextErrors[field] = message;
-        if (!firstInvalid) firstInvalid = field;
-      }
+    const prefillKey = PREFILL_MESSAGE_KEYS[value];
+    if ((!getValues("message").trim() || isMessagePrefilled) && prefillKey) {
+      setValue("message", t(prefillKey), { shouldDirty: true });
+      setIsMessagePrefilled(true);
     }
-    setErrors(nextErrors);
-    if (firstInvalid) {
-      document.getElementById(FIELD_IDS[firstInvalid])?.focus();
-      return;
-    }
-
-    const topicKey = TOPIC_KEYS[values.interesse] ?? "mailto.topicOther";
-    const subject = t("mailto.subject").replace("{topic}", t(topicKey));
-    const interestLabel =
-      values.interesse === "0"
-        ? "-"
-        : t(`form.sel.${values.interesse}` as TranslationKey);
-
-    const bodyLines = [
-      `${t("mailto.name")}: ${values.naam.trim()}`,
-      `${t("mailto.email")}: ${values.email.trim()}`,
-      values.telefoon.trim()
-        ? `${t("mailto.phone")}: ${values.telefoon.trim()}`
-        : null,
-      values.gezelschap.trim()
-        ? `${t("mailto.party")}: ${values.gezelschap.trim()}`
-        : null,
-      values.land.trim()
-        ? `${t("mailto.country")}: ${values.land.trim()}`
-        : null,
-      `${t("mailto.interest")}: ${interestLabel}`,
-      "",
-      t("mailto.message"),
-      values.bericht.trim(),
-    ].filter((line): line is string => line !== null);
-
-    const mailto = `mailto:info@solutionsforcarbon.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-    setMailtoHref(mailto);
-    setSubmitted(true);
   };
 
-  const inputProps = (field: ValidatedField, id: string) => ({
-    id,
-    name: field,
-    value: values[field],
-    "aria-invalid": errors[field] ? true : undefined,
-    "aria-describedby": errors[field] ? `err-${field}` : undefined,
-    onBlur: () => handleBlur(field),
-    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      handleChange(field, event.target.value),
-  });
+  const onValid = (values: ContactFormValues) => {
+    setMailtoHref(buildContactMailto(values, t));
+  };
+
+  const onInvalid = (formErrors: FieldErrors<ContactFormValues>) => {
+    const firstInvalid = VALIDATED_FIELDS.find((field) => formErrors[field]);
+    if (firstInvalid) {
+      document.getElementById(FIELD_IDS[firstInvalid])?.focus();
+    }
+  };
+
+  const submit = handleSubmit(onValid, onInvalid);
 
   return (
     <form
       id="contactForm"
       aria-label={t("contact.title")}
       noValidate
-      onSubmit={handleSubmit}
+      onSubmit={submit}
       className="rounded-[28px] border border-line-soft bg-white p-[clamp(24px,3.4vw,40px)] shadow-brand-md"
     >
       <div className="grid grid-cols-1 gap-x-[18px] min-[560px]:grid-cols-2">
         <div className="mb-[18px]">
           <Label
-            htmlFor="f-naam"
+            htmlFor={FIELD_IDS.fullName}
             className="mb-2 flex items-baseline gap-1 text-sm leading-none font-semibold"
           >
             {t("form.naam.label")}{" "}
@@ -262,20 +142,38 @@ export function ContactForm() {
               *
             </span>
           </Label>
-          <Input
-            type="text"
-            placeholder={t("form.naam.ph")}
-            autoComplete="name"
-            required
-            className={controlClasses}
-            {...inputProps("naam", "f-naam")}
+          <Controller
+            control={control}
+            name="fullName"
+            render={({ field }) => (
+              <Input
+                ref={field.ref}
+                id={FIELD_IDS.fullName}
+                name={LEGACY_FIELD_NAMES.fullName}
+                type="text"
+                placeholder={t("form.naam.ph")}
+                autoComplete="name"
+                required
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={(event) => field.onChange(event.target.value)}
+                aria-invalid={errors.fullName ? true : undefined}
+                aria-describedby={
+                  errors.fullName ? ERROR_IDS.fullName : undefined
+                }
+                className={controlClasses}
+              />
+            )}
           />
-          <FieldError id="err-naam" message={errors.naam} />
+          <FieldError
+            id={ERROR_IDS.fullName}
+            message={errors.fullName?.message}
+          />
         </div>
 
         <div className="mb-[18px]">
           <Label
-            htmlFor="f-email"
+            htmlFor={FIELD_IDS.email}
             className="mb-2 flex items-baseline gap-1 text-sm leading-none font-semibold"
           >
             {t("form.email.label")}{" "}
@@ -283,15 +181,28 @@ export function ContactForm() {
               *
             </span>
           </Label>
-          <Input
-            type="email"
-            placeholder={t("form.email.ph")}
-            autoComplete="email"
-            required
-            className={controlClasses}
-            {...inputProps("email", "f-email")}
+          <Controller
+            control={control}
+            name="email"
+            render={({ field }) => (
+              <Input
+                ref={field.ref}
+                id={FIELD_IDS.email}
+                name={LEGACY_FIELD_NAMES.email}
+                type="email"
+                placeholder={t("form.email.ph")}
+                autoComplete="email"
+                required
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={(event) => field.onChange(event.target.value)}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={errors.email ? ERROR_IDS.email : undefined}
+                className={controlClasses}
+              />
+            )}
           />
-          <FieldError id="err-email" message={errors.email} />
+          <FieldError id={ERROR_IDS.email} message={errors.email?.message} />
         </div>
       </div>
 
@@ -306,15 +217,23 @@ export function ContactForm() {
               {t("form.opt")}
             </span>
           </Label>
-          <Input
-            id="f-tel"
-            type="tel"
-            name="telefoon"
-            placeholder={t("form.tel.ph")}
-            autoComplete="tel"
-            className={controlClasses}
-            value={values.telefoon}
-            onChange={(event) => handleChange("telefoon", event.target.value)}
+          <Controller
+            control={control}
+            name="phone"
+            render={({ field }) => (
+              <Input
+                ref={field.ref}
+                id="f-tel"
+                name={LEGACY_FIELD_NAMES.phone}
+                type="tel"
+                placeholder={t("form.tel.ph")}
+                autoComplete="tel"
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={(event) => field.onChange(event.target.value)}
+                className={controlClasses}
+              />
+            )}
           />
         </div>
 
@@ -328,14 +247,22 @@ export function ContactForm() {
               {t("form.opt")}
             </span>
           </Label>
-          <Input
-            id="f-gezelschap"
-            type="text"
-            name="gezelschap"
-            placeholder={t("form.gez.ph")}
-            className={controlClasses}
-            value={values.gezelschap}
-            onChange={(event) => handleChange("gezelschap", event.target.value)}
+          <Controller
+            control={control}
+            name="partySize"
+            render={({ field }) => (
+              <Input
+                ref={field.ref}
+                id="f-gezelschap"
+                name={LEGACY_FIELD_NAMES.partySize}
+                type="text"
+                placeholder={t("form.gez.ph")}
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={(event) => field.onChange(event.target.value)}
+                className={controlClasses}
+              />
+            )}
           />
         </div>
       </div>
@@ -350,14 +277,22 @@ export function ContactForm() {
             {t("form.opt")}
           </span>
         </Label>
-        <Input
-          id="f-land"
-          type="text"
-          name="land"
-          placeholder={t("form.land.ph")}
-          className={controlClasses}
-          value={values.land}
-          onChange={(event) => handleChange("land", event.target.value)}
+        <Controller
+          control={control}
+          name="country"
+          render={({ field }) => (
+            <Input
+              ref={field.ref}
+              id="f-land"
+              name={LEGACY_FIELD_NAMES.country}
+              type="text"
+              placeholder={t("form.land.ph")}
+              value={field.value}
+              onBlur={field.onBlur}
+              onChange={(event) => field.onChange(event.target.value)}
+              className={controlClasses}
+            />
+          )}
         />
       </div>
 
@@ -368,37 +303,48 @@ export function ContactForm() {
         >
           {t("form.int.label")}
         </Label>
-        <Select
-          name="interesse"
-          value={values.interesse}
-          items={interesseOptions}
-          onValueChange={(value) => {
-            if (typeof value === "string") handleInteresseChange(value);
-          }}
-        >
-          <SelectTrigger
-            id="f-interesse"
-            className="h-auto w-full rounded-[14px] border-[1.5px] border-line bg-cream px-4 py-[13px] text-[15px] text-ink-900 shadow-none transition-[border-color,background-color,box-shadow] duration-250 focus-visible:border-brand-600 focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-brand-600/12 data-[size=default]:h-auto data-[size=default]:rounded-[14px] [&_svg]:size-4 [&_svg]:text-brand-700"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="rounded-[14px] border border-line bg-white p-1.5 shadow-brand-lg ring-0">
-            {interesseOptions.map((option) => (
-              <SelectItem
-                key={option.value}
-                value={option.value}
-                className="rounded-[9px] px-3 py-2.5 text-[14.5px] text-ink-700 focus:bg-cream-100 focus:text-ink-900 data-highlighted:bg-cream-100 data-highlighted:text-ink-900"
+        <Controller
+          control={control}
+          name="interest"
+          render={({ field }) => (
+            <Select
+              name={LEGACY_FIELD_NAMES.interest}
+              value={field.value}
+              items={interestOptions}
+              onOpenChange={(open) => {
+                if (!open) field.onBlur();
+              }}
+              onValueChange={(value) => {
+                if (isInterestValue(value)) {
+                  handleInterestChange(value, field.onChange);
+                }
+              }}
+            >
+              <SelectTrigger
+                id="f-interesse"
+                className="h-auto w-full rounded-[14px] border-[1.5px] border-line bg-cream px-4 py-[13px] text-[15px] text-ink-900 shadow-none transition-[border-color,background-color,box-shadow] duration-250 focus-visible:border-brand-600 focus-visible:bg-white focus-visible:ring-4 focus-visible:ring-brand-600/12 data-[size=default]:h-auto data-[size=default]:rounded-[14px] [&_svg]:size-4 [&_svg]:text-brand-700"
               >
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="rounded-[14px] border border-line bg-white p-1.5 shadow-brand-lg ring-0">
+                {interestOptions.map((option) => (
+                  <SelectItem
+                    key={option.value}
+                    value={option.value}
+                    className="rounded-[9px] px-3 py-2.5 text-[14.5px] text-ink-700 focus:bg-cream-100 focus:text-ink-900 data-highlighted:bg-cream-100 data-highlighted:text-ink-900"
+                  >
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          )}
+        />
       </div>
 
       <div>
         <Label
-          htmlFor="f-bericht"
+          htmlFor={FIELD_IDS.message}
           className="mb-2 flex items-baseline gap-1 text-sm leading-none font-semibold"
         >
           {t("form.bericht.label")}{" "}
@@ -406,25 +352,36 @@ export function ContactForm() {
             *
           </span>
         </Label>
-        <Textarea
-          placeholder={t("form.bericht.ph")}
-          required
-          className={`${controlClasses} min-h-[120px] resize-y [field-sizing:fixed]`}
-          {...inputProps("bericht", "f-bericht")}
-          aria-describedby={
-            errors.bericht
-              ? "form-hint-bericht err-bericht"
-              : "form-hint-bericht"
-          }
-          onChange={(event) => {
-            setPrefilled(false);
-            handleChange("bericht", event.target.value);
-          }}
+        <Controller
+          control={control}
+          name="message"
+          render={({ field }) => (
+            <Textarea
+              ref={field.ref}
+              id={FIELD_IDS.message}
+              name={LEGACY_FIELD_NAMES.message}
+              placeholder={t("form.bericht.ph")}
+              required
+              value={field.value}
+              onBlur={field.onBlur}
+              onChange={(event) => {
+                setIsMessagePrefilled(false);
+                field.onChange(event.target.value);
+              }}
+              className={`${controlClasses} min-h-[120px] resize-y [field-sizing:fixed]`}
+              aria-describedby={
+                errors.message
+                  ? `form-hint-bericht ${ERROR_IDS.message}`
+                  : "form-hint-bericht"
+              }
+              aria-invalid={errors.message ? true : undefined}
+            />
+          )}
         />
         <p id="form-hint-bericht" className="mt-1.5 text-[12.5px] text-ink-500">
           {t("form.hint")}
         </p>
-        <FieldError id="err-bericht" message={errors.bericht} />
+        <FieldError id={ERROR_IDS.message} message={errors.message?.message} />
       </div>
 
       <div className="mt-6 grid gap-2.5">
@@ -432,10 +389,10 @@ export function ContactForm() {
           type="submit"
           variant="brand"
           size="cta"
-          disabled={submitted}
+          disabled={isSubmitSuccessful}
           className="w-full"
         >
-          {submitted ? t("form.submitDone") : t("form.submit")}
+          {isSubmitSuccessful ? t("form.submitDone") : t("form.submit")}
           <Icon name="arrow-right" />
         </Button>
       </div>
@@ -444,7 +401,7 @@ export function ContactForm() {
         <RichText html={t("form.note")} />
       </p>
 
-      {submitted ? (
+      {isSubmitSuccessful ? (
         <output
           ref={successRef}
           id="formSuccess"
