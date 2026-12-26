@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata("duurzaam");
 
 export default function DuurzaamPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <PageHero
         kickerKey="dur.hero.kicker"
         titleKey="dur.hero.title"

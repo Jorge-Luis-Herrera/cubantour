@@ -47,11 +47,11 @@ export function PageHero({
 
       <div className="container relative z-10 w-full pb-[clamp(44px,7vh,84px)]">
         <Breadcrumb className="mb-4">
-          <BreadcrumbList className="flex-wrap items-center gap-1.5 text-[13px] text-white/66">
+          <BreadcrumbList className="flex-wrap items-center gap-1.5 text-[13px] text-white/80">
             <BreadcrumbItem>
               <BreadcrumbLink
                 render={<Link href="/" />}
-                className="text-white/85 no-underline transition-colors hover:text-gold-400"
+                className="text-white/90 no-underline transition-colors hover:text-gold-400"
               >
                 <TranslatedText k="breadcrumb.home" />
               </BreadcrumbLink>

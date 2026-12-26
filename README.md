@@ -23,7 +23,7 @@ This repository contains the legacy static site and its Next.js port:
 
 ## Status
 
-Phases 1–5 (Foundation, Home, Reis, Excursies, Duurzaam) are complete, with an RSC-first architecture. Remaining pages are planned in [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md) (next: Over ons).
+All phases (1–8) are complete: all six pages (`/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact`) are fully ported with the RSC-first architecture, 4-language support, shared shell, SEO metadata, redirects, and contact form. Final verification passed (`bun run lint`, `bun run build` static routes, metadata/redirects/cross-route browser audit). See [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md).
 
 ## Working in `frontend/`
 

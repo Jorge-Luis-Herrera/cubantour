@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata("reis");
 
 export default function ReisPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <PageHero
         kickerKey="reis.hero.kicker"
         titleKey="reis.hero.title"

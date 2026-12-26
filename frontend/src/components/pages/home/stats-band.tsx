@@ -38,7 +38,7 @@ export function StatsBand() {
             <span className="bg-[linear-gradient(120deg,#fff_20%,var(--gold-400)_100%)] bg-clip-text font-heading text-[clamp(1.9rem,3vw,2.6rem)] leading-none font-extrabold text-transparent [-webkit-text-fill-color:transparent]">
               {stat.numKey ? <TranslatedText k={stat.numKey} /> : stat.num}
             </span>
-            <span className="max-w-[22ch] text-[13px] leading-[1.5] text-white/[0.72]">
+            <span className="max-w-[22ch] text-[13px] leading-[1.5] text-white/85">
               <TranslatedText k={stat.labelKey} />
             </span>
           </div>

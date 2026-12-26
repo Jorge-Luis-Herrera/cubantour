@@ -81,7 +81,10 @@ export function Hero({
       </div>
 
       {scrollTargetId ? (
-        <div className="absolute inset-x-0 bottom-[22px] z-[2] flex justify-center">
+        <div
+          className="absolute inset-x-0 bottom-[22px] z-[2] flex justify-center"
+          data-print="hide"
+        >
           <a
             href={`#${scrollTargetId}`}
             aria-labelledby="hero-scroll-label"

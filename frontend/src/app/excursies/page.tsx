@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata("excursies");
 
 export default function ExcursiesPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <PageHero
         kickerKey="excp.hero.kicker"
         titleKey="excp.hero.title"

@@ -63,9 +63,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-[clamp(36px,5vw,52px)] text-[clamp(1.05rem,1.6vw+0.8rem,1.22rem)] leading-[1.7]",
-            dark
-              ? "max-w-[66ch] text-white/[0.82]"
-              : "max-w-[62ch] text-ink-700",
+            dark ? "max-w-[66ch] text-white/90" : "max-w-[62ch] text-ink-700",
           )}
         >
           <TranslatedText k={leadKey} />

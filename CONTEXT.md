@@ -44,7 +44,45 @@ cubantour/
   - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
   - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
   - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
-- **Next:** user review of Phase 5, then Phase 6 (Over ons page: Erwin bio + values cards + CTA).
+- **Status:** complete. Final verification passed (see Phase 8 below); no pending pages or phases.
+
+### Post-Phase 8 accessibility & SEO pass
+
+- **Accessibility:** `tabIndex={-1}` + `outline-none` on every `<main>` so the skip link moves focus; footer headings corrected from `h4` to `h2`; accent/body contrast increased on dark sections (footer, stats, timeline, carbon cards, CTA band, pagehero breadcrumb, figure captions) and form placeholders; drawer sheet now has `id="drawer"` matching the toggle's `aria-controls`; language options carry `lang` attributes; language menu trigger exposes `aria-haspopup="menu"`; drawer language chips have `lang`; contact form adds `aria-label`, described-by hint/error ids, `role="alert"` on field errors, `aria-live="polite"` on the success `<output>`, and `aria-labelledby` on the contact details aside; hidden `h2` added to the Excursies grid so heading order never skips.
+- **SEO:** added `src/app/sitemap.ts` (all 6 clean URLs with `nl/es/en/it` + `x-default` alternates, priorities, monthly frequency, fixed lastmod) and `src/app/robots.ts` replacing `public/robots.txt` with sitemap declaration; added `x-default` hreflang to page metadata; added per-page descriptive OG/Twitter image `alt` (translated) and `twitter:image:alt`; root metadata explicitly sets `robots: { index, follow }`; enriched TravelAgency JSON-LD with `@id`, logo, image, areaServed Cuba, knowsLanguage, contactPoint.
+- Verified final: `/robots.txt` includes `Sitemap`, `/sitemap.xml` includes language alternates + x-default, rendered metadata includes `hreflang="x-default"` and image alt fields, all 6 routes pass heading/duplicate-id/alt/name audit, contact form ARIA alerts/describedby verified, `bun run lint` clean, `bunx tsc --noEmit` clean, `bun run build` passes with `/robots.txt` and `/sitemap.xml` static.
+
+### Phase 8 (Final verification/polish) complete
+
+- Metadata checked on every static route via rendered HTML: Dutch `<title>`, meta description, clean canonical URLs, Open Graph (`og:title/description/url/image` with width/height/alt, `og:site_name`, `og:locale` + alternates), Twitter card, hreflang alternates for `nl/es/en/it` with `?lang=`, `/favicon.svg` icon + apple icon, `theme-color #064e3b`, and TravelAgency JSON-LD. Dynamic title/description/`og:locale` updates verified for `?lang=es` on all six routes.
+- Redirects verified: `/index.html` → `/`, `/reis.html` → `/reis`, `/excursies.html`, `/duurzaam.html`, `/over-ons.html`, `/contact.html` return 308 and preserve query (`?lang=es`/`it`).
+- `robots.txt` serves `User-agent: * / Allow: /`; favicon serves `image/svg+xml`; public folder contains only the 23 images + favicon + robots; no Geist/scaffold asset references remain.
+- Print polish: added `data-print="hide"` to the home hero scroll indicator and Sheet overlay so print hides shell/overlays consistently (header, progress, floating actions, drawer content already hidden; hero/pagehero collapse in print).
+- Cross-route audit: every route has exactly one `h1`, non-empty alt on every image, no broken images after scroll, no empty hrefs, no raw translation keys in all 4 languages, no horizontal overflow at 375 and 1440 widths, and no browser console errors.
+- Final `bun run lint` clean, `bunx tsc --noEmit` clean, `bun run build` passes with all six routes static.
+
+### Phase 7 (Contact page) implemented
+
+- Server components under `src/components/pages/contact/`:
+  - `ContactSection` — top-padded section (`header + 48px`), heading via `SectionHeading as h1`, two-column contact layout (`1.6fr 1fr` at 900px, align start), `Reveal` wrappers, no CTA band (matches legacy contact page).
+  - `ContactDetails` — white card with 6 contact rows (icon chips, name/role, phone/WhatsApp, email, website, locations, KVK), emerald link styling.
+- Client island `ContactForm`:
+  - All 7 fields with exact `name`/`id`/`label`/placeholder/`autoComplete` values; shadcn `Input`, `Textarea`, `Select`, `Label`, `Button` restyled to legacy form controls (cream bg, 1.5px line border, 14px radius, focus ring, invalid coral state).
+  - Validation: naam ≥ 2, email regex, bericht ≥ 10; blur validation + revalidate-on-input once invalid; submit validates all, sets `aria-invalid`/errors, focuses first invalid field.
+  - Interest select stores index `"0"`–`"4"` with translated labels; prefill map `{1:'msg.trip',2:'msg.exc',3:'msg.custom'}` only when bericht is empty or still prefilled; user input clears prefill flag; changing language or interest retranslates prefilled message.
+  - Submit composes exact `mailto:info@solutionsforcarbon.com` subject/body order (trimmed values, optional lines skipped, interest `-` for default or translated option label, `mailto.subject` `{topic}` replacement), shows `<output>` success block, scrolls it into view (respects reduced motion), disables submit (`form.submitDone`), renders coral `form.mailto` link.
+  - Form note/success use trusted HTML via `RichText`.
+- `/contact` page now renders `ContactSection` only (legacy contact has no CTA band).
+- Verified: `bun run lint` clean, `bun run build` static passes; browser tests cover invalid submit/errors/first-focus, select options + prefill, language retranslation of prefilled message, valid submit mailto subject/body, success block, disabled submit label, all labels linked to controls; all 4 languages render content/metadata; no horizontal overflow 375–1440px; no browser console errors.
+
+### Phase 6 (Over ons page) implemented
+
+- Shared `VALUE_CARDS` data in `src/lib/values.ts` and server `ValuesGrid` component (`src/components/shared/values-grid.tsx`) extracted from Home and reused by Home `HowWeTravel` and Over ons values section.
+- Server components under `src/components/pages/over-ons/`:
+  - `ErwinBio` — tall `PhotoFigure` (`overons-boer.jpg`, `alt.fig.boer`, `over.fig.boer.c`), heading/lead (`over.erwin.title/lead`), body text (`over.erwin.text`), cream info card with emerald left border rendering HTML-valued `over.erwin.bio`, centered navy CTA to `/contact` (`over.erwin.btn`).
+  - `OverOnsValues` — heading (`over.values.eyebrow/title/lead`) + shared `ValuesGrid`.
+- `/over-ons` page composes `PageHero → ErwinBio → OverOnsValues → CtaBand`, all Server Components.
+- Verified: `bun run lint` clean, `bun run build` static passes, all 4 languages render content/metadata, no horizontal overflow 375–1440px, all 13 reveals trigger on scroll, no browser console errors.
 
 ### Phase 5 (Duurzaam page) implemented
 

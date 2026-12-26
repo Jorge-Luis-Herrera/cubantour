@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata("home");
 
 export default function HomePage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <Hero
         kickerKey="index.hero.kicker"
         titleHtmlKey="index.hero.title"

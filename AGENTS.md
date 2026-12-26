@@ -21,7 +21,7 @@ Working agreement for AI coding agents in this repository. Read this file, `CONT
 
 ## Current status
 
-**Phases 1–5 (Foundation, Home, Reis, Excursies, Duurzaam) complete — awaiting review before Phase 6 (Over ons).** Assets, fonts, Tailwind brand tokens, shadcn components, typed i18n + `LanguageProvider`, shared shell, and `usePageMetadata` are implemented in `frontend/`, following an RSC-first architecture with client leaves only for interactivity/translation. `/`, `/reis`, `/excursies`, and `/duurzaam` are fully ported. `/over-ons` and `/contact` still render only their real hero/intro + CTA band; remaining sections follow `docs/MIGRATION_PLAN.md` phases 6–7.
+**All phases (1–8) complete — full migration done and verified, plus a post-Phase 8 accessibility and SEO pass.** All six routes (`/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact`) are ported with the shared shell, RSC-first architecture, 4-language `?lang=` switching, assets/favicon/robots, redirects, metadata/SEO (`x-default` + localized sitemap), all interactions and the contact form. `bun run lint` and `bun run build` pass; all routes prerender statically. Further changes should preserve `frontend/` conventions and keep `Frontend/` as read-only reference.
 
 ## Locked decisions (unless the user changes them)
 

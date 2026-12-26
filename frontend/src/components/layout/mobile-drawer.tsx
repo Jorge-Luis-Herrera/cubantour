@@ -43,6 +43,7 @@ export function MobileDrawer({ open, onOpenChange }: MobileDrawerProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
+        id="drawer"
         side="right"
         showCloseButton={false}
         className="border-0 p-0"
@@ -105,6 +106,7 @@ export function MobileDrawer({ open, onOpenChange }: MobileDrawerProps) {
                   <button
                     key={code}
                     type="button"
+                    lang={code}
                     aria-label={LANGUAGE_NAMES[code]}
                     aria-pressed={active}
                     onClick={() => setLang(code)}

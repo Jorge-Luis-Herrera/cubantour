@@ -17,7 +17,7 @@ export function CtaBand() {
             </h2>
           </Reveal>
           <Reveal>
-            <p className="mb-[30px] text-[1.08rem] leading-[1.7] text-white/[0.78]">
+            <p className="mb-[30px] text-[1.08rem] leading-[1.7] text-white/85">
               <TranslatedText k="cta.text" />
             </p>
           </Reveal>

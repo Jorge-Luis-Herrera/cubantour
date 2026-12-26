@@ -70,7 +70,7 @@ export function CarbonCredits() {
                 <h3 className="mb-2 text-[1.28rem] text-white">
                   <TranslatedText k={type.titleKey} />
                 </h3>
-                <p className="text-[14.5px] leading-[1.6] text-white/75">
+                <p className="text-[14.5px] leading-[1.6] text-white/85">
                   <TranslatedText k={type.textKey} />
                 </p>
               </article>
@@ -79,7 +79,7 @@ export function CarbonCredits() {
         </div>
 
         <Reveal>
-          <p className="mt-7 max-w-[70ch] text-[15px] text-white/[0.72]">
+          <p className="mt-7 max-w-[70ch] text-[15px] text-white/85">
             <TranslatedText k="dur.carbon.note" />
           </p>
         </Reveal>

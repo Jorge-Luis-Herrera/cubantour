@@ -57,7 +57,8 @@ Translated titles/descriptions live in the dictionaries under `<pageKey>.meta.ti
 - Twitter: `twitter:card=summary_large_image`, title/description/image.
 - Favicon: `type="image/svg+xml"` → `/favicon.svg`; `apple-touch-icon` → `/favicon.svg`.
 - JSON-LD `TravelAgency`: name, description, url, founder `Erwin Alfonso Yerdys` (jobTitle “Reisleider & oprichter”), telephone `+31685813815`, email `info@solutionsforcarbon.com`, postal address (Nederland).
-- `hreflang` alternates for `nl`, `es`, `en`, `it` with the `?lang=` query.
+- `hreflang` alternates for `nl`, `es`, `en`, `it` with the `?lang=` query, plus `x-default` pointing to the clean Dutch URL.
+- Generated `robots.txt` (`src/app/robots.ts`) allow-all with `Sitemap: https://www.cubayerdystour.com/sitemap.xml`; generated `sitemap.xml` (`src/app/sitemap.ts`) lists all six clean routes with `nl/es/en/it` and `x-default` alternates.
 
 ## Shared navigation
 

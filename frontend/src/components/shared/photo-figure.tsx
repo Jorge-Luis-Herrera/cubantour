@@ -47,7 +47,7 @@ export function PhotoFigure({
         <figcaption
           className={cn(
             "mt-3 flex items-center justify-center gap-2 text-center text-[13.5px] italic",
-            dark ? "text-white/60" : "text-ink-500",
+            dark ? "text-white/80" : "text-ink-500",
           )}
         >
           <TranslatedText k={captionKey} />

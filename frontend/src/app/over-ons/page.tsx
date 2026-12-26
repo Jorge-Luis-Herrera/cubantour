@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { ErwinBio } from "@/components/pages/over-ons/erwin-bio";
+import { OverOnsValues } from "@/components/pages/over-ons/over-ons-values";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHero } from "@/components/shared/page-hero";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -8,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata("overons");
 
 export default function OverOnsPage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} className="outline-none">
       <PageHero
         kickerKey="over.hero.kicker"
         titleKey="over.hero.title"
@@ -17,6 +19,8 @@ export default function OverOnsPage() {
         imageAltKey="alt.hero.over"
         breadcrumbLabelKey="nav.about"
       />
+      <ErwinBio />
+      <OverOnsValues />
       <CtaBand />
     </main>
   );

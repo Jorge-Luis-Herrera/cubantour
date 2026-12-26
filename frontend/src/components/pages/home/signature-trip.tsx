@@ -45,7 +45,7 @@ export function SignatureTrip() {
                 <h3 className="mb-1 text-[1.18rem] text-white">
                   <TranslatedText k={item.titleKey} />
                 </h3>
-                <p className="text-[14.5px] leading-[1.62] text-white/74">
+                <p className="text-[14.5px] leading-[1.62] text-white/85">
                   <TranslatedText k={item.textKey} />
                 </p>
               </div>

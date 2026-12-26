@@ -6,7 +6,7 @@ import { TranslatedText } from "@/components/shared/translated-text";
 import { CONTACT, NAV_ITEMS } from "@/lib/site";
 
 const linkClass =
-  "block py-1.5 text-[14.5px] text-white/[0.78] no-underline transition-[color,padding-left] duration-200 ease-[var(--brand-ease)] hover:pl-1.5 hover:text-gold-400";
+  "block py-1.5 text-[14.5px] text-white/85 no-underline transition-[color,padding-left] duration-200 ease-[var(--brand-ease)] hover:pl-1.5 hover:text-gold-400";
 
 export function SiteFooter() {
   return (
@@ -24,7 +24,7 @@ export function SiteFooter() {
                 <span className="block font-heading text-[clamp(16px,2.2vw,19px)] leading-[1.15] font-bold tracking-[-0.01em] whitespace-nowrap text-white">
                   Cuba Yerdys Tour
                 </span>
-                <span className="mt-0.5 block text-[9.5px] font-semibold tracking-[0.24em] text-white/50 uppercase max-[480px]:hidden">
+                <span className="mt-0.5 block text-[9.5px] font-semibold tracking-[0.24em] text-white/70 uppercase max-[480px]:hidden">
                   <TranslatedText k="brand.tag" />
                 </span>
               </span>
@@ -32,18 +32,18 @@ export function SiteFooter() {
                 <TranslatedText k="brand.aria" />
               </span>
             </Link>
-            <p className="mt-[18px] mb-6 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/[0.62]">
+            <p className="mt-[18px] mb-6 max-w-[40ch] text-[14.5px] leading-[1.7] text-white/75">
               <TranslatedText k="footer.desc" />
             </p>
           </div>
 
           <nav aria-labelledby="footer-nav-heading">
-            <h4
+            <h2
               id="footer-nav-heading"
-              className="mb-[18px] font-sans text-[11px] font-bold tracking-[0.22em] text-white/[0.48] uppercase"
+              className="mb-[18px] font-sans text-[11px] font-bold tracking-[0.22em] text-white/70 uppercase"
             >
               <TranslatedText k="footer.nav.heading" />
-            </h4>
+            </h2>
             <div className="flex flex-col">
               {NAV_ITEMS.map((item) => (
                 <Link key={item.href} href={item.href} className={linkClass}>
@@ -54,10 +54,10 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <h4 className="mb-[18px] font-sans text-[11px] font-bold tracking-[0.22em] text-white/[0.48] uppercase">
+            <h2 className="mb-[18px] font-sans text-[11px] font-bold tracking-[0.22em] text-white/70 uppercase">
               <TranslatedText k="footer.contact.heading" />
-            </h4>
-            <p className="text-[14.5px] leading-[1.9] text-white/[0.68]">
+            </h2>
+            <p className="text-[14.5px] leading-[1.9] text-white/80">
               <strong className="text-white">{CONTACT.name}</strong>
               <br />
               <span>
@@ -81,7 +81,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.09] py-6 pb-[30px] text-center text-[12.5px] leading-[1.8] text-white/[0.42]">
+        <div className="border-t border-white/[0.09] py-6 pb-[30px] text-center text-[12.5px] leading-[1.8] text-white/65">
           © <CurrentYear /> Cuba Yerdys Tour.{" "}
           <TranslatedText k="footer.rights" />
           <br />
