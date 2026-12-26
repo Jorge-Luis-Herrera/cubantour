@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { CustomProgram } from "@/components/pages/excursies/custom-program";
 import { ExcursionsGrid } from "@/components/pages/excursies/excursions-grid";
@@ -8,7 +9,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata("excursies");
 
-export default function ExcursiesPage() {
+export default async function ExcursiesPage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages", "page:excursies");
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <PageHero

@@ -1,7 +1,6 @@
 import type { PageKey, TranslationKey } from "@/i18n/types";
 
 export const SITE_NAME = "Cuba Yerdys Tour";
-export const SITE_URL = "https://www.cubayerdystour.com";
 
 export interface NavItem {
   href: string;

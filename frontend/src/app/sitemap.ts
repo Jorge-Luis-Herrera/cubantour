@@ -2,9 +2,11 @@ import type { MetadataRoute } from "next";
 
 import { SUPPORTED_LANGS } from "@/i18n/config";
 import type { PageKey } from "@/i18n/types";
-import { PAGE_PATHS, SITE_URL } from "@/lib/site";
+import { PAGE_OG_IMAGES } from "@/lib/metadata";
+import { PAGE_PATHS } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 
-const LAST_MODIFIED = new Date("2026-12-25T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-26T00:00:00.000Z");
 
 const ROUTES: ReadonlyArray<{
   pageKey: PageKey;
@@ -32,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LAST_MODIFIED,
       changeFrequency,
       priority,
+      images: [new URL(PAGE_OG_IMAGES[pageKey].src, SITE_URL).toString()],
       alternates: {
         languages: {
           ...languages,

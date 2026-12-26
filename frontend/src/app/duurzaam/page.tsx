@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { CarbonCredits } from "@/components/pages/duurzaam/carbon-credits";
 import { DuurzaamAwareness } from "@/components/pages/duurzaam/duurzaam-awareness";
@@ -10,7 +11,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata("duurzaam");
 
-export default function DuurzaamPage() {
+export default async function DuurzaamPage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages", "page:duurzaam");
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <PageHero

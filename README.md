@@ -23,7 +23,7 @@ This repository contains the legacy static site and its Next.js port:
 
 ## Status
 
-All phases (1–8) are complete: all six pages (`/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact`) are fully ported with the RSC-first architecture, 4-language support, shared shell, SEO metadata, redirects, and contact form. Final verification passed (`bun run lint`, `bun run build` static routes, metadata/redirects/cross-route browser audit). See [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md).
+All phases (1–8) are complete: all six pages (`/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact`) are fully ported with the RSC-first architecture, 4-language support, shared shell, SEO metadata, redirects, and contact form. A post-Phase 8 pass added Cache Components page caching, one-year immutable image/asset HTTP caching (AVIF/WebP via `next/image`), ICO/PNG/apple icons + web manifest, 1200×630 OG images, and corrected canonical/metadata URLs to the live Vercel production origin (`cubantour.vercel.app`; override with `NEXT_PUBLIC_SITE_URL` for a custom domain). Final verification passed (`bun run lint`, `bunx tsc --noEmit`, `bun run build` static routes, live metadata/headers/SEO checks). See [`CONTEXT.md`](./CONTEXT.md) and [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md).
 
 ## Working in `frontend/`
 

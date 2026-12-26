@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { ErwinBio } from "@/components/pages/over-ons/erwin-bio";
 import { OverOnsValues } from "@/components/pages/over-ons/over-ons-values";
@@ -8,7 +9,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata("overons");
 
-export default function OverOnsPage() {
+export default async function OverOnsPage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages", "page:overons");
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <PageHero

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { AwarenessSection } from "@/components/pages/home/awareness-section";
 import { ExcursionsPreview } from "@/components/pages/home/excursions-preview";
@@ -12,7 +13,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata("home");
 
-export default function HomePage() {
+export default async function HomePage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages", "page:home");
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <Hero

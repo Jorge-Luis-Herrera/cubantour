@@ -9,7 +9,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SkipLink } from "@/components/layout/skip-link";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { IconSprite } from "@/components/shared/icon-sprite";
-import { rootMetadata, travelAgencyJsonLd } from "@/lib/metadata";
+import { rootMetadata, siteJsonLd } from "@/lib/metadata";
 
 import "./globals.css";
 
@@ -55,9 +55,7 @@ export default function RootLayout({
           <SiteFooter />
           <FloatingActions />
         </LanguageProvider>
-        <script type="application/ld+json">
-          {JSON.stringify(travelAgencyJsonLd)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(siteJsonLd)}</script>
       </body>
     </html>
   );

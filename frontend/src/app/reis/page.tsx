@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife, cacheTag } from "next/cache";
 
 import { AvailabilityCta } from "@/components/pages/reis/availability-cta";
 import { DayProgram } from "@/components/pages/reis/day-program";
@@ -10,7 +11,11 @@ import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = buildPageMetadata("reis");
 
-export default function ReisPage() {
+export default async function ReisPage() {
+  "use cache";
+  cacheLife("max");
+  cacheTag("pages", "page:reis");
+
   return (
     <main id="main" tabIndex={-1} className="outline-none">
       <PageHero
