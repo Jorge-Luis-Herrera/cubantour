@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { CustomProgram } from "@/components/pages/excursies/custom-program";
+import { ExcursionsGrid } from "@/components/pages/excursies/excursions-grid";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHero } from "@/components/shared/page-hero";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -17,6 +19,8 @@ export default function ExcursiesPage() {
         imageAltKey="alt.hero.exc"
         breadcrumbLabelKey="nav.exc"
       />
+      <ExcursionsGrid />
+      <CustomProgram />
       <CtaBand />
     </main>
   );

@@ -44,7 +44,16 @@ cubantour/
   - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
   - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
   - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
-- **Next:** user review of Phase 3, then Phase 4 (Excursies page: 6 excursion cards via shared `ExcursionCard`, custom program section, CTA band).
+- **Next:** user review of Phase 4, then Phase 5 (Duurzaam page: steps, carbon credits, awareness, FAQ accordion, CTA).
+
+### Phase 4 (Excursies page) implemented
+
+- Shared `EXCURSIES` data in `src/lib/excursies.ts` (6 excursions: image, alt/badge/meta/title/text keys), reused by Home preview (`slice(0, 4)`) and Excursies page (all 6).
+- Server components under `src/components/pages/excursies/`:
+  - `ExcursionsGrid` — 6 `ExcursionCard`s, 1 → 2 columns at 900px, alternating reveal delays, all linking to `/contact`.
+  - `CustomProgram` — section heading (`excp.custom.*`), centered navy CTA to `/contact` (`excp.custom.btn`), tall `PhotoFigure` (`opmaat-boer.jpg`, `alt.fig.opmaat`, `excp.fig.opmaat.c`).
+- `/excursies` page composes `PageHero → ExcursionsGrid → CustomProgram → CtaBand`, all Server Components.
+- Verified: `bun run lint` clean, `bun run build` static passes, dev server route checks have zero errors/warnings, all 4 languages render 6 translated cards + metadata, no horizontal overflow 375–1440px, all 12 reveals trigger on scroll, Home preview still renders 4 cards.
 
 ### Phase 3 (Reis page) implemented
 

@@ -67,10 +67,10 @@ export function PageHero({
           </BreadcrumbList>
         </Breadcrumb>
 
-        <p className="mb-[18px] inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.28em] text-gold-400 uppercase">
+        <p className="mb-4.5 inline-flex items-center gap-2.5 text-[12.5px] font-semibold tracking-[0.28em] text-gold-400 uppercase">
           <TranslatedText k={kickerKey} />
         </p>
-        <h1 className="mb-[22px] max-w-[20ch] text-[clamp(2rem,4.6vw+0.8rem,3.6rem)] font-extrabold leading-[1.06] text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.35)]">
+        <h1 className="mb-5.5 max-w-[20ch] text-[clamp(2rem,4.6vw+0.8rem,3.6rem)] font-extrabold leading-[1.06] text-white [text-shadow:0_4px_30px_rgba(0,0,0,0.35)]">
           <TranslatedText k={titleKey} />
         </h1>
         <p className="mt-2.5 max-w-[62ch] text-[clamp(1rem,1.4vw+0.75rem,1.16rem)] leading-[1.7] text-white/90">

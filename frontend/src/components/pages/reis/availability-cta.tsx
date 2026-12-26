@@ -8,7 +8,10 @@ export function AvailabilityCta() {
   return (
     <section className="relative z-1 py-[clamp(40px,6vw,72px)]">
       <div className="container flex max-w-225 justify-center">
-        <Link href="/contact" className={buttonVariants({ variant: "coral", size: "cta" })}>
+        <Link
+          href="/contact"
+          className={buttonVariants({ variant: "coral", size: "cta" })}
+        >
           <TranslatedText k="reis.ctaBtn" />
           <Icon name="arrow-right" />
         </Link>

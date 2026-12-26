@@ -27,7 +27,10 @@ export function SignatureTrip() {
             <Reveal
               key={item.labelKey}
               delay={index * 0.04}
-              className={cn("relative grid grid-cols-[44px_1fr] gap-4 py-3", index > 0 && "mt-1")}
+              className={cn(
+                "relative grid grid-cols-[44px_1fr] gap-4 py-3",
+                index > 0 && "mt-1",
+              )}
             >
               <span
                 aria-hidden="true"
@@ -51,7 +54,10 @@ export function SignatureTrip() {
         </div>
 
         <Reveal className="mt-12 flex justify-center">
-          <Link href="/reis" className={buttonVariants({ variant: "coral", size: "cta" })}>
+          <Link
+            href="/reis"
+            className={buttonVariants({ variant: "coral", size: "cta" })}
+          >
             <TranslatedText k="index.sig.cta" />
             <Icon name="arrow-right" />
           </Link>

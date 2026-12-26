@@ -32,10 +32,17 @@ export function PhotoFigure({
           className={cn(
             "relative overflow-hidden rounded-[28px] shadow-brand-lg",
             tall ? "aspect-4/3" : "aspect-video",
-            dark && "border border-white/[0.14] shadow-[0_18px_50px_rgba(0,0,0,0.45)]",
+            dark &&
+              "border border-white/[0.14] shadow-[0_18px_50px_rgba(0,0,0,0.45)]",
           )}
         >
-          <LocalizedImage src={src} altKey={altKey} fill sizes={sizes} className="object-cover" />
+          <LocalizedImage
+            src={src}
+            altKey={altKey}
+            fill
+            sizes={sizes}
+            className="object-cover"
+          />
         </div>
         <figcaption
           className={cn(

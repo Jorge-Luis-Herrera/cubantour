@@ -48,7 +48,11 @@ export function DayProgram() {
 
         <div className="grid grid-cols-1 gap-4.5 min-[640px]:grid-cols-2 min-[640px]:gap-5">
           {REIS_ETAPPES.map((etappe, index) => (
-            <Reveal key={etappe.labelKey} delay={index * 0.03} className="h-full">
+            <Reveal
+              key={etappe.labelKey}
+              delay={index * 0.03}
+              className="h-full"
+            >
               <article className="relative h-full overflow-hidden rounded-[20px] border border-line-soft bg-white p-[clamp(22px,2.6vw,30px)] shadow-brand-sm transition-[transform,box-shadow] duration-300 ease-brand hover:-translate-y-0.75 hover:shadow-brand-lg">
                 <span
                   aria-hidden="true"

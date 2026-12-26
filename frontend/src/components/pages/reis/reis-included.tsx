@@ -21,7 +21,13 @@ const EXCLUDED_KEYS: ReadonlyArray<TranslationKey> = [
   "reis.ninc.4",
 ];
 
-function CheckItem({ children, variant }: { children: ReactNode; variant: "tick" | "cross" }) {
+function CheckItem({
+  children,
+  variant,
+}: {
+  children: ReactNode;
+  variant: "tick" | "cross";
+}) {
   return (
     <li className="flex items-start gap-3 border-b border-line-soft py-3.25 text-[15.5px] leading-[1.55] text-ink-700 last:border-b-0">
       <span
