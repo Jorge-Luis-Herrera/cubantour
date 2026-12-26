@@ -21,7 +21,7 @@ Working agreement for AI coding agents in this repository. Read this file, `CONT
 
 ## Current status
 
-**Phases 1–4 (Foundation, Home, Reis, Excursies) complete — awaiting review before Phase 5 (Duurzaam).** Assets, fonts, Tailwind brand tokens, shadcn components, typed i18n + `LanguageProvider`, shared shell, and `usePageMetadata` are implemented in `frontend/`, following an RSC-first architecture with client leaves only for interactivity/translation. `/`, `/reis`, and `/excursies` are fully ported. `/duurzaam`, `/over-ons`, `/contact` still render only their real hero/intro + CTA band; remaining sections follow `docs/MIGRATION_PLAN.md` phases 5–7.
+**Phases 1–5 (Foundation, Home, Reis, Excursies, Duurzaam) complete — awaiting review before Phase 6 (Over ons).** Assets, fonts, Tailwind brand tokens, shadcn components, typed i18n + `LanguageProvider`, shared shell, and `usePageMetadata` are implemented in `frontend/`, following an RSC-first architecture with client leaves only for interactivity/translation. `/`, `/reis`, `/excursies`, and `/duurzaam` are fully ported. `/over-ons` and `/contact` still render only their real hero/intro + CTA band; remaining sections follow `docs/MIGRATION_PLAN.md` phases 6–7.
 
 ## Locked decisions (unless the user changes them)
 

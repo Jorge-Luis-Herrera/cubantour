@@ -20,7 +20,10 @@ export function CustomProgram() {
         </Reveal>
 
         <Reveal className="flex justify-center">
-          <Link href="/contact" className={buttonVariants({ variant: "navy", size: "cta" })}>
+          <Link
+            href="/contact"
+            className={buttonVariants({ variant: "navy", size: "cta" })}
+          >
             <TranslatedText k="excp.custom.btn" />
             <Icon name="arrow-right" />
           </Link>

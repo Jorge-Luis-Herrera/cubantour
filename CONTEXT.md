@@ -44,7 +44,19 @@ cubantour/
   - shadcn components added and/or restyled: `button` (brand variants + CTA sizes; navigation uses `buttonVariants` on Next `Link` to keep anchor semantics), `sheet`, `dropdown-menu`, `breadcrumb`, plus `input`, `textarea`, `label`, `select`, `accordion` added for the upcoming form/FAQ phases (`breadcrumb.tsx` fixed to remove non-interactive `role="link"`; `label.tsx` has an intentional Biome suppression for the generic primitive).
   - Routes `/`, `/reis`, `/excursies`, `/duurzaam`, `/over-ons`, `/contact` exist with Dutch default metadata (clean canonical URLs, OG/Twitter, hreflang alternates, JSON-LD) and static rendering; `.html` → clean-path permanent redirects configured. Each route currently renders its real hero/intro + CTA band only; the remaining sections are Phase 2–7.
   - Verified: `bun run lint` clean, `bun run build` static build passes, browser checks for language switch/persistence/metadata, drawer open/Esc/focus restore, scroll header/progress/to-top, client navigation and redirects.
-- **Next:** user review of Phase 4, then Phase 5 (Duurzaam page: steps, carbon credits, awareness, FAQ accordion, CTA).
+- **Next:** user review of Phase 5, then Phase 6 (Over ons page: Erwin bio + values cards + CTA).
+
+### Phase 5 (Duurzaam page) implemented
+
+- Restyled shadcn/Base UI accordion (`src/components/ui/accordion.tsx`): single chevron rotating on open, white card styling with line-soft border, open emerald border + shadow, legacy trigger/content padding/typography; `"use client"` added (Base UI hooks). Exclusive open is the Base UI default (`multiple` false).
+- Shared `AwarenessItems` server component (`src/components/shared/awareness-items.tsx`) extracted from Home and reused by Duurzaam (4 aware.* items, first heading no top margin, subsequent spaced).
+- Server components under `src/components/pages/duurzaam/`:
+  - `StepsSection` — 4 step cards with 01–04 numerals (1 → 2 → 4 columns at 640/1024), stagger reveal.
+  - `CarbonCredits` — dark section, 3 carbon type cards (featured nature-based card with gold badge + tree/sun/chip icons), 1 → 3 columns at 900px, note line.
+  - `DuurzaamAwareness` — heading + shared awareness items + tall `PhotoFigure` (`bewust-coraal.jpg`, `dur.fig.coral.c`).
+  - `FaqSection` — heading + shadcn Accordion with 6 exclusive FAQ entries (`dur.faq.1q/1a` … `6q/6a`).
+- `/duurzaam` page composes `PageHero → StepsSection → CarbonCredits → DuurzaamAwareness → FaqSection → CtaBand`, all Server Components except the accordion/client leaves.
+- Verified: `bun run lint` clean, `bun run build` static passes, dev server has zero errors/warnings, FAQ opens/closes with exclusive behavior and answer visibility, all 4 languages render content/metadata, no horizontal overflow 375–1440px, all 21 reveals trigger on scroll.
 
 ### Phase 4 (Excursies page) implemented
 

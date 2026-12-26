@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 
+import { CarbonCredits } from "@/components/pages/duurzaam/carbon-credits";
+import { DuurzaamAwareness } from "@/components/pages/duurzaam/duurzaam-awareness";
+import { FaqSection } from "@/components/pages/duurzaam/faq-section";
+import { StepsSection } from "@/components/pages/duurzaam/steps-section";
 import { CtaBand } from "@/components/shared/cta-band";
 import { PageHero } from "@/components/shared/page-hero";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -17,6 +21,10 @@ export default function DuurzaamPage() {
         imageAltKey="alt.hero.dur"
         breadcrumbLabelKey="nav.dur"
       />
+      <StepsSection />
+      <CarbonCredits />
+      <DuurzaamAwareness />
+      <FaqSection />
       <CtaBand />
     </main>
   );

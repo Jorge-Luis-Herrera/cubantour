@@ -23,7 +23,7 @@ This repository contains the legacy static site and its Next.js port:
 
 ## Status
 
-Phases 1–4 (Foundation, Home, Reis, Excursies) are complete, with an RSC-first architecture. Remaining pages are planned in [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md) (next: Duurzaam).
+Phases 1–5 (Foundation, Home, Reis, Excursies, Duurzaam) are complete, with an RSC-first architecture. Remaining pages are planned in [`docs/MIGRATION_PLAN.md`](./docs/MIGRATION_PLAN.md) (next: Over ons).
 
 ## Working in `frontend/`
 
